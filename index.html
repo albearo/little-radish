@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>!!!LITTLE RADISH!!! - #1 Baby Tracker on the WWW!!!</title>
+<style>
+/* =====================================================
+   LITTLE RADISH - The Original Web Baby Tracker
+   Best Viewed in Netscape Navigator 4.0 at 800x600
+   ===================================================== */
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: #ccffcc;
+  background-image: radial-gradient(circle, #aaddaa 1px, transparent 1px);
+  background-size: 18px 18px;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  color: #000080;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- HEADER ---- */
+#header {
+  background: linear-gradient(to bottom, #003366, #0055aa);
+  color: yellow;
+  text-align: center;
+  padding: 12px 10px 8px;
+  border-bottom: 5px ridge #ffff00;
+}
+#site-title {
+  font-size: 2.8em;
+  font-weight: bold;
+  font-family: "Impact", "Arial Black", sans-serif;
+  letter-spacing: 5px;
+  text-shadow: 3px 3px 0 #ff0000, -1px -1px 0 #000;
+  animation: rainbow 2.5s linear infinite;
+  line-height: 1.1;
+}
+@keyframes rainbow {
+  0%   { color: #ff6666; }
+  14%  { color: #ffaa00; }
+  28%  { color: #ffff00; }
+  42%  { color: #66ff66; }
+  57%  { color: #66ffff; }
+  71%  { color: #6699ff; }
+  85%  { color: #ff66ff; }
+  100% { color: #ff6666; }
+}
+#site-subtitle {
+  font-size: 1em;
+  color: #ccffcc;
+  font-style: italic;
+  margin-top: 4px;
+}
+#site-tagline {
+  font-size: 0.85em;
+  color: #ffff99;
+  margin-top: 2px;
+}
+
+/* ---- MARQUEE BAR ---- */
+.marquee-bar {
+  background-color: #000055;
+  color: #ffff00;
+  padding: 4px 0;
+  font-family: "Courier New", monospace;
+  font-size: 0.85em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ---- NAVIGATION ---- */
+#nav {
+  background-color: #002244;
+  text-align: center;
+  padding: 5px;
+  border-bottom: 3px ridge #ffcc00;
+}
+.nav-btn {
+  display: inline-block;
+  background: linear-gradient(to bottom, #5588ee, #1144aa);
+  color: white;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: bold;
+  font-size: 0.85em;
+  padding: 7px 12px;
+  border: 2px outset #88aaff;
+  cursor: pointer;
+  margin: 3px 2px;
+  text-decoration: none;
+  user-select: none;
+}
+.nav-btn:hover {
+  background: linear-gradient(to bottom, #ffff66, #ffcc00);
+  color: #000080;
+  border: 2px inset #ccaa00;
+}
+.nav-btn.active {
+  background: linear-gradient(to bottom, #ffdd00, #ff9900);
+  color: #000080;
+  border: 2px inset #aa6600;
+}
+
+/* ---- MAIN LAYOUT ---- */
+#main-layout {
+  display: table;
+  width: 100%;
+  max-width: 1000px;
+  margin: 10px auto;
+}
+#sidebar-left  { display: table-cell; width: 185px; padding: 8px; vertical-align: top; }
+#content-area  { display: table-cell; padding: 12px; vertical-align: top; background: rgba(255,255,255,0.85); border: 3px ridge #000080; }
+#sidebar-right { display: table-cell; width: 185px; padding: 8px; vertical-align: top; }
+
+/* ---- SIDEBAR BOXES ---- */
+.sidebar-box {
+  background-color: #fffde0;
+  border: 3px ridge #ff6600;
+  padding: 8px;
+  margin-bottom: 12px;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.sidebar-box h3 {
+  background-color: #cc4400;
+  color: white;
+  margin: -8px -8px 8px -8px;
+  padding: 4px 8px;
+  font-size: 0.9em;
+  font-family: "Impact", sans-serif;
+  letter-spacing: 1px;
+}
+.sidebar-box p { margin: 5px 0; }
+
+/* ---- TAB CONTENT ---- */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+h1.section-title {
+  font-family: "Impact", "Arial Black", sans-serif;
+  color: #000080;
+  border-bottom: 3px double #ff6600;
+  padding-bottom: 5px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+hr.fancy { border: none; border-top: 3px double #000080; margin: 12px 0; }
+
+/* ---- FORMS ---- */
+.tracker-form {
+  background-color: #e8eeff;
+  border: 2px ridge #000080;
+  padding: 12px;
+  margin: 10px 0;
+}
+.tracker-form h3 {
+  color: #000080;
+  margin-top: 0;
+  font-family: "Impact", sans-serif;
+  font-size: 1.1em;
+  border-bottom: 1px solid #aabbdd;
+  padding-bottom: 4px;
+}
+.form-row { margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.form-row label { font-weight: bold; font-size: 0.88em; min-width: 110px; }
+input[type="text"], input[type="number"], input[type="time"],
+input[type="date"], select, textarea {
+  font-family: "Comic Sans MS", cursive;
+  border: 2px inset #888;
+  background: white;
+  padding: 3px 6px;
+  font-size: 0.88em;
+}
+textarea { resize: vertical; width: 100%; }
+.btn-submit {
+  background: linear-gradient(to bottom, #44bb00, #227700);
+  color: white;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: bold;
+  font-size: 0.95em;
+  padding: 7px 18px;
+  border: 3px outset #55cc00;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-submit:hover  { background: linear-gradient(to bottom, #55dd00, #339900); }
+.btn-submit:active { border: 3px inset #339900; }
+
+.btn-secondary {
+  background: linear-gradient(to bottom, #6699cc, #334477);
+  color: white;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.88em;
+  padding: 5px 12px;
+  border: 2px outset #8899cc;
+  cursor: pointer;
+}
+
+/* ---- RESPONSE POPUP ---- */
+.overlay {
+  display: none; position: fixed; top:0; left:0;
+  width:100%; height:100%; background: rgba(0,0,0,0.55); z-index: 900;
+}
+#response-popup {
+  display: none; position: fixed;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: #fffde0;
+  border: 5px ridge #000080;
+  padding: 22px 26px;
+  max-width: 460px; width: 90%;
+  z-index: 1000; text-align: center;
+  box-shadow: 8px 8px 0 #000;
+}
+#response-popup .popup-icon { font-size: 2.5em; margin-bottom: 6px; }
+#response-popup h3 { color: #006600; font-family: "Impact", sans-serif; font-size: 1.5em; margin: 0 0 8px 0; }
+#response-popup p  { font-size: 1.05em; line-height: 1.5; margin: 0 0 10px 0; }
+#response-popup .popup-source { font-size: 0.8em; color: #888; font-style: italic; }
+#response-close {
+  background: linear-gradient(to bottom, #cc0000, #880000);
+  color: white; font-family: "Comic Sans MS", cursive;
+  font-weight: bold; padding: 6px 18px;
+  border: 2px outset #ff0000; cursor: pointer; margin-top: 8px;
+}
+
+/* ---- HIT COUNTER ---- */
+.hit-counter {
+  background: #000; color: #00ff00;
+  font-family: "Courier New", monospace;
+  font-size: 1.1em; padding: 4px 10px;
+  display: inline-block;
+  border: 3px inset #009900;
+  letter-spacing: 3px;
+}
+
+/* ---- LOG ENTRIES ---- */
+.log-entry {
+  background: white;
+  border: 1px solid #ccc;
+  border-left: 5px solid #000080;
+  padding: 6px 10px; margin-bottom: 6px;
+  font-size: 0.88em;
+}
+.log-entry .log-type  { font-weight: bold; color: #000080; }
+.log-entry .log-time  { color: #777; font-size: 0.82em; float: right; }
+.log-entry .log-notes { color: #444; margin-top: 3px; font-style: italic; }
+.log-empty { color: #888; font-style: italic; text-align: center; padding: 20px; }
+
+/* ---- STATS GRID ---- */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.stat-box { background: #001f5e; color: white; text-align: center; padding: 10px 6px; border: 3px outset #4466bb; }
+.stat-number { font-size: 2.2em; font-family: "Impact", sans-serif; color: #ffff00; line-height: 1.1; }
+.stat-label  { font-size: 0.75em; color: #aabbff; margin-top: 2px; }
+
+/* ---- PREGNANCY ---- */
+.pregnancy-week-box {
+  text-align: center;
+  background: linear-gradient(135deg, #ffe0ff, #e0f0ff, #e0ffe0);
+  border: 4px ridge #cc00cc;
+  padding: 20px; margin: 12px 0;
+}
+.week-number { font-size: 5em; font-family: "Impact", sans-serif; color: #990099; line-height: 1; }
+.week-label  { font-size: 1.1em; color: #555; margin-bottom: 8px; }
+.size-comparison { font-size: 1.2em; font-style: italic; color: #006600; margin: 8px 0; background: rgba(255,255,255,0.6); padding: 8px; border: 1px dashed #009900; }
+.preg-wisdom { background: #fff8e1; border-left: 4px solid #ff9800; padding: 10px; margin-top: 12px; font-size: 0.92em; }
+.trimester-badge {
+  display: inline-block;
+  background: #cc0099; color: white;
+  font-family: "Impact", sans-serif;
+  font-size: 1.1em; padding: 4px 14px;
+  border: 2px solid #880066; margin: 8px 0;
+}
+
+/* ---- ADVICE TAB ---- */
+.advice-card {
+  background: #fff8e1;
+  border: 2px ridge #cc8800;
+  padding: 14px; margin: 10px 0;
+  position: relative;
+}
+.advice-card::before {
+  content: "💡";
+  font-size: 1.5em;
+  position: absolute; top: 10px; right: 12px;
+}
+.advice-card blockquote {
+  margin: 0 0 8px 0;
+  font-size: 1.05em;
+  font-style: italic;
+  color: #333;
+}
+.advice-card .advice-src { font-size: 0.8em; color: #888; }
+
+.ask-expert-btn {
+  background: linear-gradient(to bottom, #ff6600, #cc3300);
+  color: white; font-family: "Impact", sans-serif;
+  font-size: 1.4em; padding: 12px 28px;
+  border: 4px outset #ff8800; cursor: pointer;
+  letter-spacing: 2px; display: block;
+  margin: 15px auto; width: fit-content;
+  animation: pulse-btn 2s ease-in-out infinite;
+}
+@keyframes pulse-btn {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+.ask-expert-btn:active { border: 4px inset #884400; transform: scale(0.98); }
+#expert-answer {
+  display: none;
+  background: #e8f5e9; border: 3px ridge #009900;
+  padding: 16px; margin: 12px 0; font-size: 1.05em; line-height: 1.6;
+  font-style: italic;
+}
+#expert-answer strong { font-style: normal; color: #005500; }
+
+/* ---- BLINK ---- */
+.blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+/* ---- WORRY METER ---- */
+.worry-section { background: #fff0f0; border: 2px ridge #cc0000; padding: 10px; margin: 10px 0; text-align: center; }
+.worry-section h4 { margin: 0 0 6px 0; color: #880000; font-family: "Impact", sans-serif; font-size: 1em; }
+.meter-track { background: #ddd; border: 1px solid #aaa; height: 22px; border-radius: 2px; margin: 5px 0; position: relative; overflow: hidden; }
+.meter-fill { height: 100%; background: linear-gradient(to right, #00cc00, #ffcc00, #ff4400); transition: width 0.5s; }
+.meter-label { font-size: 0.82em; color: #555; margin-top: 3px; }
+
+/* ---- SETUP MODAL ---- */
+#setup-overlay { display:none; position:fixed; top:0;left:0;width:100%;height:100%; background:rgba(0,0,0,0.7); z-index:1500; }
+#setup-modal {
+  display: none; position: fixed;
+  top:50%; left:50%; transform: translate(-50%,-50%);
+  background: #fffde0;
+  border: 5px ridge #000080;
+  padding: 25px; max-width: 480px; width: 92%;
+  z-index: 1600; box-shadow: 10px 10px 0 #000;
+}
+#setup-modal h2 { font-family:"Impact",sans-serif; color:#000080; text-align:center; border-bottom:2px double #ff6600; padding-bottom:8px; margin-top:0; }
+.setup-choice-btn {
+  display: block; width: 100%;
+  background: linear-gradient(to right, #003399, #0055cc);
+  color: white; font-family:"Comic Sans MS",cursive;
+  font-size:1.05em; font-weight:bold; padding:12px;
+  border:3px outset #5577ff; cursor:pointer; margin:8px 0;
+  text-align:left;
+}
+.setup-choice-btn:hover { background: linear-gradient(to right, #0044bb, #0077ee); }
+#setup-step2 { display: none; }
+
+/* ---- AWARD / BADGE ---- */
+.award-badge {
+  text-align:center; background: linear-gradient(135deg,#ffdd00,#ff9900);
+  border:3px ridge #cc6600; padding:8px 6px; font-size:0.78em; font-weight:bold;
+  margin-bottom:10px; line-height:1.4;
+}
+.award-badge .star { font-size:1.3em; }
+
+/* ---- TABLE ---- */
+table.data-table { width:100%; border-collapse:collapse; font-size:0.88em; margin-top:8px; }
+table.data-table th { background:#000080; color:white; padding:5px 8px; text-align:left; }
+table.data-table td { padding:4px 8px; border-bottom:1px solid #ccc; }
+table.data-table tr:nth-child(even) { background:#eeeeff; }
+
+/* ---- FOOTER ---- */
+#footer {
+  background:#000055; color:#aabbcc;
+  text-align:center; padding:12px;
+  font-size:0.78em; font-family:"Times New Roman",serif;
+  margin-top:20px; border-top:4px ridge #ffcc00;
+  line-height:1.8;
+}
+#footer a { color:#ffff66; }
+.footer-divider { color:#336699; margin:0 6px; }
+
+/* ---- HOME WELCOME ---- */
+.welcome-box {
+  background: linear-gradient(135deg, #e8fff0, #e8f0ff);
+  border: 3px ridge #0000cc;
+  padding: 14px; margin-bottom: 12px;
+  text-align: center;
+}
+.welcome-box h2 { margin-top:0; color:#000080; font-family:"Impact",sans-serif; letter-spacing:2px; }
+.quick-log-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:8px; margin:12px 0; }
+.quick-log-btn {
+  background: linear-gradient(to bottom, #eef, #ccf);
+  border: 2px outset #000080; padding:10px 5px;
+  text-align:center; cursor:pointer;
+  font-family:"Comic Sans MS",cursive;
+  font-size:0.82em; color:#000080;
+}
+.quick-log-btn:hover { background: linear-gradient(to bottom,#ffff99,#ffee66); border:2px inset #886600; }
+.quick-log-btn .ql-icon { font-size:1.8em; display:block; margin-bottom:3px; }
+
+/* ---- WORDART TRANSITION ---- */
+@keyframes wa-enter {
+  from { opacity: 0; transform: scaleY(0.82) scaleX(0.94); }
+  to   { opacity: 1; transform: scaleY(1)    scaleX(1); }
+}
+.wa-enter { animation: wa-enter 0.2s ease-out; transform-origin: center top; }
+
+/* ---- TROWEL CLIPPY ---- */
+#trowel-widget {
+  position: fixed; bottom: 18px; right: 18px; z-index: 800;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+#trowel-bubble {
+  display: none;
+  background: #fffde0;
+  border: 3px ridge #000080;
+  padding: 10px 12px;
+  width: 250px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: #000055;
+  box-shadow: 4px 4px 0 #000;
+  position: relative;
+}
+#trowel-bubble::after {
+  content: '';
+  position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+  border-left: 10px solid transparent; border-right: 10px solid transparent;
+  border-top: 14px solid #000080;
+}
+#trowel-bubble::before {
+  content: '';
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 11px solid #fffde0; z-index: 1;
+}
+#trowel-bubble-hdr {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 7px; padding-bottom: 5px; border-bottom: 2px solid #cccc88;
+  font-size: 0.95em;
+}
+#trowel-close-btn {
+  background: linear-gradient(to bottom, #cc0000, #880000);
+  color: white; border: 1px outset #ff4444;
+  font-size: 0.72em; padding: 2px 7px; cursor: pointer;
+  font-family: "Comic Sans MS", cursive;
+}
+#trowel-next-btn {
+  background: linear-gradient(to bottom, #5588ee, #1144aa);
+  color: white; font-family: "Comic Sans MS", cursive;
+  font-size: 0.78em; padding: 3px 10px;
+  border: 2px outset #88aaff; cursor: pointer;
+}
+#trowel-char {
+  cursor: pointer;
+  filter: drop-shadow(2px 3px 3px rgba(0,0,0,0.4));
+  animation: trowel-bob 2.8s ease-in-out infinite;
+}
+#trowel-char:hover { filter: drop-shadow(2px 3px 3px rgba(0,0,0,0.4)) brightness(1.12); }
+@keyframes trowel-bob {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%       { transform: rotate(4deg) translateY(-5px); }
+}
+@keyframes trowel-wiggle {
+  0%,100% { transform: rotate(-14deg); }
+  25%     { transform: rotate(14deg); }
+  50%     { transform: rotate(-14deg); }
+  75%     { transform: rotate(14deg); }
+}
+.trowel-wiggling { animation: trowel-wiggle 0.28s ease-in-out 4 !important; }
+#trowel-chat {
+  display: none; margin-top: 8px; padding-top: 7px;
+  border-top: 1px dashed #bbbb77; font-size: 0.82em; line-height: 1.5;
+}
+.trowel-you   { color: #000066; }
+.trowel-reply { color: #880000; font-style: italic; margin-top: 3px; }
+#trowel-input-row { display: flex; gap: 4px; margin-top: 8px; }
+#trowel-input {
+  flex: 1; font-family: "Comic Sans MS", cursive; font-size: 0.8em;
+  border: 2px inset #888; padding: 3px 5px;
+}
+#trowel-send-btn {
+  background: linear-gradient(to bottom, #cc5500, #883300);
+  color: white; font-family: "Comic Sans MS", cursive;
+  font-size: 0.82em; padding: 3px 9px;
+  border: 2px outset #ff7700; cursor: pointer;
+}
+
+/* =====================================================
+   RESPONSIVE / MOBILE
+   ===================================================== */
+
+/* Tablet and below: collapse sidebars */
+@media (max-width: 800px) {
+  body { min-width: 0; }
+  #main-layout { display: block; }
+  #sidebar-left, #sidebar-right { display: none; }
+  #content-area { display: block; border-left: none; border-right: none; }
+  .nav-btn { padding: 9px 10px; font-size: 0.8em; margin: 2px 1px; }
+}
+
+/* Mobile: stack everything, smaller type, 2-col grids */
+@media (max-width: 600px) {
+  #header { padding: 8px 6px 6px; }
+  #header-title-row { gap: 3px; }
+  #header-title-row > svg { width: 36px !important; height: 48px !important; }
+  #wordart-container { min-width: 0; }
+  #site-subtitle { font-size: 0.8em; }
+  #site-tagline   { font-size: 0.76em; }
+
+  #content-area { padding: 10px 8px; }
+  h1.section-title { font-size: 1.3em; letter-spacing: 0; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .stat-number { font-size: 1.8em; }
+
+  .quick-log-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .form-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .form-row label { min-width: unset; width: 100%; }
+  input[type="text"], input[type="number"], input[type="time"],
+  input[type="date"], select { width: 100%; max-width: 100%; }
+  textarea { width: 100% !important; }
+
+  table.data-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  #response-popup { width: 96%; padding: 16px 14px; }
+  #setup-modal    { width: 96%; padding: 16px 14px; }
+
+  .week-number { font-size: 3.5em; }
+  .size-comparison { font-size: 1em; }
+
+  #trowel-widget { bottom: 8px; right: 8px; }
+  #trowel-bubble { width: 220px; font-size: 0.8em; }
+  #trowel-char svg { width: 52px !important; height: 96px !important; }
+}
+
+/* Very small screens: hide radishes, tighten nav */
+@media (max-width: 400px) {
+  #header-title-row > svg { display: none !important; }
+  .nav-btn { padding: 8px 7px; font-size: 0.74em; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY for popups -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<!-- SETUP OVERLAY -->
+<div id="setup-overlay"></div>
+<div id="setup-modal">
+  <h2>&#127807; WELCOME TO LITTLE RADISH &#127807;</h2>
+  <p style="text-align:center;font-size:0.95em;">Before we get started, tell us a little about your situation.<br>
+  <em>(Don't worry — we're not going to sell this data to anyone. It's 1997.)</em></p>
+  <div class="form-row">
+    <label>What are you tracking?</label>
+    <select id="setup-mode-select" onchange="onSetupModeChange()" style="width:210px">
+      <option value="baby">&#128118; I have a baby (0–24 months)</option>
+      <option value="pregnancy">&#129328; I am pregnant</option>
+    </select>
+  </div>
+  <div id="setup-baby-fields">
+    <div class="form-row"><label>Baby's name:</label><input type="text" id="setup-name" placeholder="e.g. Bartholomew" style="width:180px"></div>
+    <div class="form-row"><label>Birthday:</label><input type="date" id="setup-dob"></div>
+  </div>
+  <div id="setup-preg-fields" style="display:none">
+    <div class="form-row"><label>Due date:</label><input type="date" id="setup-due"></div>
+  </div>
+  <button class="btn-submit" onclick="saveSetup()" style="width:100%;margin-top:14px">&#9654; LET'S GO!</button>
+</div>
+
+<!-- HEADER -->
+<div id="header">
+  <div id="header-title-row" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 10px 2px;flex-wrap:nowrap">
+
+    <!-- Left radish clip art -->
+    <svg viewBox="0 0 58 82" width="58" height="76" xmlns="http://www.w3.org/2000/svg">
+      <path d="M29 32 C28 24 22 16 14 10 C12 8 11 9 12 11 C16 18 23 25 29 32" fill="#228B22" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M29 31 C29 22 28 13 29 5 C29 3 30 3 30 5 C31 13 30 22 29 31" fill="#32CD32" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M29 32 C30 24 36 16 44 10 C46 8 47 9 46 11 C42 18 35 25 29 32" fill="#228B22" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="14" y1="11" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <line x1="29" y1="6" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <line x1="44" y1="11" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <ellipse cx="31" cy="75" rx="13" ry="4" fill="rgba(0,0,0,0.2)"/>
+      <ellipse cx="29" cy="56" rx="18" ry="17" fill="#CC2244" stroke="#1a0a0a" stroke-width="2.5"/>
+      <ellipse cx="21" cy="48" rx="6" ry="4" fill="rgba(255,255,255,0.4)" transform="rotate(-20 21 48)"/>
+      <line x1="29" y1="73" x2="29" y2="79" stroke="#DEB887" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- WordArt title — style rotates per tab, populated by JS -->
+    <div id="wordart-container" style="flex:1;max-width:600px;display:flex;align-items:center;justify-content:center"></div>
+
+    <!-- Right radish (mirrored) -->
+    <svg viewBox="0 0 58 82" width="58" height="76" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1)">
+      <path d="M29 32 C28 24 22 16 14 10 C12 8 11 9 12 11 C16 18 23 25 29 32" fill="#228B22" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M29 31 C29 22 28 13 29 5 C29 3 30 3 30 5 C31 13 30 22 29 31" fill="#32CD32" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M29 32 C30 24 36 16 44 10 C46 8 47 9 46 11 C42 18 35 25 29 32" fill="#228B22" stroke="#1a3a1a" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="14" y1="11" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <line x1="29" y1="6" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <line x1="44" y1="11" x2="29" y2="32" stroke="#155515" stroke-width="2"/>
+      <ellipse cx="31" cy="75" rx="13" ry="4" fill="rgba(0,0,0,0.2)"/>
+      <ellipse cx="29" cy="56" rx="18" ry="17" fill="#CC2244" stroke="#1a0a0a" stroke-width="2.5"/>
+      <ellipse cx="21" cy="48" rx="6" ry="4" fill="rgba(255,255,255,0.4)" transform="rotate(-20 21 48)"/>
+      <line x1="29" y1="73" x2="29" y2="79" stroke="#DEB887" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+  </div>
+  <div id="site-subtitle">The Original Baby Tracker on the Information Superhighway</div>
+  <div id="site-tagline">&#9733; Because your baby doesn't need an algorithm &#9733;</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    &#9733; NEW! Track feedings, sleep, diapers &amp; growth! &#9733;
+    &nbsp;&nbsp;&nbsp; BREAKING: Baby is fine! Humans have been doing this for 200,000 years! &nbsp;&nbsp;&nbsp;
+    &#9733; NOW WITH PREGNANCY TRACKER! &#9733;
+    &nbsp;&nbsp;&nbsp; HOT TIP: Fed is best. Rested parent is also best. &nbsp;&nbsp;&nbsp;
+    &#9733; 100% FREE — unlike some BERRY-named apps we could mention &#9733;
+    &nbsp;&nbsp;&nbsp; Powered by Netscape Navigator 4.0 and common sense &nbsp;&nbsp;&nbsp;
+    &#9733; Dr. Spock says: "Trust yourself. You know more than you think you do." &#9733;
+  </span>
+</div>
+
+<!-- NAVIGATION -->
+<div id="nav">
+  <span class="nav-btn active" id="nav-home"     onclick="switchTab('home')">&#127968; Home</span>
+  <span class="nav-btn"        id="nav-feeding"  onclick="switchTab('feeding')">&#127868; Feeding</span>
+  <span class="nav-btn"        id="nav-sleep"    onclick="switchTab('sleep')">&#128564; Sleep</span>
+  <span class="nav-btn"        id="nav-diaper"   onclick="switchTab('diaper')">&#128118; Diapers</span>
+  <span class="nav-btn"        id="nav-growth"   onclick="switchTab('growth')">&#128200; Growth</span>
+  <span class="nav-btn"        id="nav-pregnancy" onclick="switchTab('pregnancy')">&#129328; Pregnancy</span>
+  <span class="nav-btn"        id="nav-advice"   onclick="switchTab('advice')">&#128218; Advice</span>
+  <span class="nav-btn"        id="nav-logbook"  onclick="switchTab('logbook')">&#128214; Log Book</span>
+  <span class="nav-btn"        id="nav-settings" onclick="switchTab('settings')" style="background:linear-gradient(to bottom,#884400,#552200)">&#9881; Settings</span>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="main-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <div id="sidebar-left">
+    <div class="sidebar-box">
+      <h3>&#128218; 80s/90s WISDOM</h3>
+      <p id="sidebar-wisdom-text" style="font-style:italic;"></p>
+      <p id="sidebar-wisdom-src" style="font-size:0.78em;color:#888;"></p>
+      <hr style="border-top:1px solid #ccc">
+      <button class="btn-secondary" onclick="rotateSidebarWisdom()" style="font-size:0.78em;padding:3px 8px;width:100%">&#128260; Another one</button>
+    </div>
+
+    <div class="sidebar-box">
+      <h3>&#128204; QUICK LOG</h3>
+      <button class="btn-secondary" onclick="switchTab('feeding')" style="width:100%;margin:2px 0;font-size:0.8em">&#127868; Log a Feeding</button>
+      <button class="btn-secondary" onclick="switchTab('sleep')"   style="width:100%;margin:2px 0;font-size:0.8em">&#128564; Log Sleep</button>
+      <button class="btn-secondary" onclick="switchTab('diaper')"  style="width:100%;margin:2px 0;font-size:0.8em">&#128118; Log a Diaper</button>
+      <button class="btn-secondary" onclick="switchTab('growth')"  style="width:100%;margin:2px 0;font-size:0.8em">&#128200; Log Growth</button>
+    </div>
+
+    <div class="award-badge">
+      <div class="star">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+      COOLSITE OF THE WEEK<br>
+      <em>— BabyWeb.net, March 1998</em>
+      <hr style="border-top:1px solid #cc9900;margin:4px 0">
+      Member of the<br><strong>ParentingWebRing</strong>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div id="content-area">
+
+    <!-- ===== HOME TAB ===== -->
+    <div class="tab-content active" id="tab-home">
+      <h1 class="section-title">&#127968; WELCOME, PARENT!</h1>
+
+      <div class="welcome-box">
+        <h2 id="home-greeting">Loading your baby data...</h2>
+        <p id="home-subgreeting" style="color:#333;margin:0"></p>
+      </div>
+
+      <div class="stats-grid" id="home-stats">
+        <div class="stat-box"><div class="stat-number" id="stat-feeds">0</div><div class="stat-label">Feedings Today</div></div>
+        <div class="stat-box"><div class="stat-number" id="stat-sleep">0h</div><div class="stat-label">Sleep Today</div></div>
+        <div class="stat-box"><div class="stat-number" id="stat-diapers">0</div><div class="stat-label">Diapers Today</div></div>
+        <div class="stat-box"><div class="stat-number" id="stat-total">0</div><div class="stat-label">Total Log Entries</div></div>
+      </div>
+
+      <hr class="fancy">
+
+      <div class="worry-section">
+        <h4>&#128270; YOUR WORRY LEVEL</h4>
+        <div class="meter-track"><div class="meter-fill" id="worry-fill" style="width:10%"></div></div>
+        <div class="meter-label" id="worry-label">Just getting started. You're doing fine.</div>
+      </div>
+
+      <hr class="fancy">
+
+      <h3 style="color:#000080;font-family:Impact,sans-serif;letter-spacing:1px">&#128072; QUICK LOG</h3>
+      <div class="quick-log-grid">
+        <div class="quick-log-btn" onclick="switchTab('feeding')"><span class="ql-icon">&#127868;</span>Log Feeding</div>
+        <div class="quick-log-btn" onclick="switchTab('sleep')"><span class="ql-icon">&#128564;</span>Log Sleep</div>
+        <div class="quick-log-btn" onclick="switchTab('diaper')"><span class="ql-icon">&#128118;</span>Log Diaper</div>
+        <div class="quick-log-btn" onclick="switchTab('growth')"><span class="ql-icon">&#128200;</span>Log Growth</div>
+      </div>
+
+      <hr class="fancy">
+      <p style="text-align:center;font-size:0.88em;color:#555">
+        <strong>Remember:</strong> This app is for your peace of mind, not a substitute for your pediatrician.<br>
+        If you are genuinely concerned about your baby, <strong>call your doctor</strong>.<br>
+        <em>That number should be on your fridge. Right next to the pizza place.</em>
+      </p>
+    </div>
+
+    <!-- ===== FEEDING TAB ===== -->
+    <div class="tab-content" id="tab-feeding">
+      <h1 class="section-title">&#127868; FEEDING LOG</h1>
+
+      <div class="tracker-form">
+        <h3>Log a Feeding</h3>
+        <div class="form-row">
+          <label>Time:</label>
+          <input type="time" id="feed-time">
+          <button class="btn-secondary" onclick="setNow('feed-time')" style="font-size:0.78em;padding:2px 8px">Now</button>
+        </div>
+        <div class="form-row">
+          <label>Type:</label>
+          <select id="feed-type">
+            <option value="breast-left">Breast (Left)</option>
+            <option value="breast-right">Breast (Right)</option>
+            <option value="breast-both">Breast (Both)</option>
+            <option value="formula">Formula</option>
+            <option value="pumped">Pumped Milk</option>
+            <option value="solids">Solids</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Duration/Amount:</label>
+          <input type="text" id="feed-amount" placeholder="e.g. 15 min or 3 oz" style="width:180px">
+        </div>
+        <div class="form-row" style="align-items:flex-start">
+          <label>Notes:</label>
+          <textarea id="feed-notes" rows="2" style="width:250px" placeholder="Optional..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="logFeed()">&#128229; LOG THIS FEEDING</button>
+      </div>
+
+      <hr class="fancy">
+      <h3 style="color:#000080;font-family:Impact,sans-serif">TODAY'S FEEDINGS</h3>
+      <div id="feed-log-today"></div>
+
+      <hr class="fancy">
+      <div style="background:#fff8e1;border-left:4px solid #ff9800;padding:10px;font-size:0.88em">
+        <strong>&#128218; From the 1988 Edition of "What to Expect the First Year":</strong><br>
+        <em>"Newborns typically feed 8–12 times per day. You cannot overfeed a breastfed baby. Formula-fed babies may go 3–4 hours between feeds.
+        If your baby seems hungry, feed them. If they seem satisfied, don't worry about the clock."</em>
+      </div>
+    </div>
+
+    <!-- ===== SLEEP TAB ===== -->
+    <div class="tab-content" id="tab-sleep">
+      <h1 class="section-title">&#128564; SLEEP LOG</h1>
+
+      <div class="tracker-form">
+        <h3>Log a Sleep Session</h3>
+        <div class="form-row">
+          <label>Fell Asleep:</label>
+          <input type="time" id="sleep-start">
+          <button class="btn-secondary" onclick="setNow('sleep-start')" style="font-size:0.78em;padding:2px 8px">Now</button>
+        </div>
+        <div class="form-row">
+          <label>Woke Up:</label>
+          <input type="time" id="sleep-end">
+          <button class="btn-secondary" onclick="setNow('sleep-end')" style="font-size:0.78em;padding:2px 8px">Now</button>
+        </div>
+        <div class="form-row">
+          <label>Type:</label>
+          <select id="sleep-type">
+            <option value="nap">Nap</option>
+            <option value="night">Night Sleep</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Location:</label>
+          <select id="sleep-location">
+            <option value="crib">Crib</option>
+            <option value="bassinet">Bassinet</option>
+            <option value="arms">In Arms</option>
+            <option value="stroller">Stroller</option>
+            <option value="car">Car Seat</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="logSleep()">&#128229; LOG THIS SLEEP</button>
+      </div>
+
+      <hr class="fancy">
+      <h3 style="color:#000080;font-family:Impact,sans-serif">TODAY'S SLEEP</h3>
+      <div id="sleep-log-today"></div>
+
+      <hr class="fancy">
+      <div style="background:#e8f0ff;border-left:4px solid #0000cc;padding:10px;font-size:0.88em">
+        <strong>&#128218; Timeless Sleep Wisdom:</strong><br>
+        <em>"Sleep when the baby sleeps."</em> — Every mother since the Pleistocene epoch.<br><br>
+        <em>"Some babies sleep through the night at six weeks. Others don't until they're two.
+        Both groups grow up to be perfectly normal adults who will not remember any of this."</em>
+      </div>
+    </div>
+
+    <!-- ===== DIAPER TAB ===== -->
+    <div class="tab-content" id="tab-diaper">
+      <h1 class="section-title">&#128118; DIAPER LOG</h1>
+
+      <div class="tracker-form">
+        <h3>Log a Diaper Change</h3>
+        <div class="form-row">
+          <label>Time:</label>
+          <input type="time" id="diaper-time">
+          <button class="btn-secondary" onclick="setNow('diaper-time')" style="font-size:0.78em;padding:2px 8px">Now</button>
+        </div>
+        <div class="form-row">
+          <label>Type:</label>
+          <select id="diaper-type">
+            <option value="wet">Wet Only</option>
+            <option value="dirty">Dirty Only</option>
+            <option value="both">Wet + Dirty</option>
+            <option value="dry">Dry (checking)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Notes:</label>
+          <input type="text" id="diaper-notes" placeholder="Color, consistency (optional)" style="width:250px">
+        </div>
+        <button class="btn-submit" onclick="logDiaper()">&#128229; LOG THIS DIAPER</button>
+      </div>
+
+      <hr class="fancy">
+      <h3 style="color:#000080;font-family:Impact,sans-serif">TODAY'S DIAPERS</h3>
+      <div id="diaper-log-today"></div>
+
+      <hr class="fancy">
+      <div style="background:#e8ffe8;border-left:4px solid #009900;padding:10px;font-size:0.88em">
+        <strong>&#128203; What to Actually Watch For:</strong><br>
+        &#9679; <strong>Newborns:</strong> 6+ wet diapers/day after milk comes in = good hydration<br>
+        &#9679; <strong>Dirty diapers:</strong> Mustard-yellow and seedy = totally normal for breastfed babies<br>
+        &#9679; <strong>Green poop:</strong> Often fine. Call doctor if worried.<br>
+        &#9679; <strong>Red or black:</strong> Call your doctor.<br>
+        <em>That's basically the whole guide. You're welcome.</em>
+      </div>
+    </div>
+
+    <!-- ===== GROWTH TAB ===== -->
+    <div class="tab-content" id="tab-growth">
+      <h1 class="section-title">&#128200; GROWTH LOG</h1>
+
+      <div class="tracker-form">
+        <h3>Log a Measurement</h3>
+        <div class="form-row">
+          <label>Date:</label>
+          <input type="date" id="growth-date">
+        </div>
+        <div class="form-row">
+          <label>Weight:</label>
+          <input type="number" id="growth-lbs" placeholder="lbs" style="width:60px" min="0" step="0.1"> lbs
+          <input type="number" id="growth-oz" placeholder="oz" style="width:55px;margin-left:6px" min="0" max="15" step="1"> oz
+        </div>
+        <div class="form-row">
+          <label>Length/Height:</label>
+          <input type="number" id="growth-height" placeholder="inches" style="width:80px" min="0" step="0.25"> inches
+        </div>
+        <div class="form-row">
+          <label>Head Circ.:</label>
+          <input type="number" id="growth-head" placeholder="cm" style="width:80px" min="0" step="0.1"> cm
+          <span style="font-size:0.8em;color:#666;margin-left:6px">(from checkup)</span>
+        </div>
+        <button class="btn-submit" onclick="logGrowth()">&#128229; LOG THIS MEASUREMENT</button>
+      </div>
+
+      <hr class="fancy">
+      <h3 style="color:#000080;font-family:Impact,sans-serif">GROWTH HISTORY</h3>
+      <div id="growth-log"></div>
+
+      <hr class="fancy">
+      <div style="background:#fff0e8;border-left:4px solid #cc4400;padding:10px;font-size:0.88em">
+        <strong>&#128203; A Word on Percentiles:</strong><br>
+        <em>"The 50th percentile means half of babies are bigger and half are smaller. It is not a grade.
+        A baby in the 10th percentile who stays in the 10th percentile is growing perfectly.
+        Your pediatrician will tell you if something needs attention. Until then: babies grow."</em>
+      </div>
+    </div>
+
+    <!-- ===== PREGNANCY TAB ===== -->
+    <div class="tab-content" id="tab-pregnancy">
+      <h1 class="section-title">&#129328; PREGNANCY TRACKER</h1>
+      <div id="preg-content"></div>
+    </div>
+
+    <!-- ===== ADVICE TAB ===== -->
+    <div class="tab-content" id="tab-advice">
+      <h1 class="section-title">&#128218; ASK THE 80s EXPERT</h1>
+
+      <p style="text-align:center;font-size:0.95em">
+        Press the button below to receive wisdom from an era when parents raised children
+        successfully <em>without smartphones, sleep-tracking apps, or parenting influencers.</em>
+      </p>
+
+      <button class="ask-expert-btn" onclick="askExpert()">&#128080; ASK THE EXPERT &#128080;</button>
+
+      <div id="expert-answer"></div>
+
+      <hr class="fancy">
+      <h3 style="font-family:Impact,sans-serif;color:#000080;letter-spacing:1px">TIMELESS CLASSICS</h3>
+
+      <div class="advice-card">
+        <blockquote>"Trust yourself. You know more than you think you do."</blockquote>
+        <div class="advice-src">— Dr. Benjamin Spock, <em>Baby and Child Care</em>, 1st edition 1946 (still right)</div>
+      </div>
+      <div class="advice-card">
+        <blockquote>"The most important thing a father can do for his children is to love their mother."</blockquote>
+        <div class="advice-src">— Theodore Hesburgh, often quoted in parenting books of the 1980s</div>
+      </div>
+      <div class="advice-card">
+        <blockquote>"You don't have to be perfect to be a perfect parent."</blockquote>
+        <div class="advice-src">— Adoption slogan, widely shared throughout the 1990s</div>
+      </div>
+      <div class="advice-card">
+        <blockquote>"Having children is like having a bowling alley installed in your brain."</blockquote>
+        <div class="advice-src">— Martin Mull, comedian, 1980s</div>
+      </div>
+      <div class="advice-card">
+        <blockquote>"Before I got married I had six theories about raising children; now I have six children and no theories."</blockquote>
+        <div class="advice-src">— John Wilmot (Earl of Rochester), very old, but it was on a Hallmark card in 1991</div>
+      </div>
+    </div>
+
+    <!-- ===== LOG BOOK TAB ===== -->
+    <div class="tab-content" id="tab-logbook">
+      <h1 class="section-title">&#128214; THE LOG BOOK</h1>
+      <p style="text-align:center;font-size:0.88em;color:#555">All your recent entries, in chronological order. Because you logged them. You did that.</p>
+      <div id="logbook-content"></div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div class="tab-content" id="tab-settings">
+      <h1 class="section-title">&#9881; SETTINGS</h1>
+      <div class="tracker-form">
+        <h3>Your Info</h3>
+        <div class="form-row">
+          <label>Mode:</label>
+          <select id="settings-mode">
+            <option value="baby">Tracking a Baby</option>
+            <option value="pregnancy">Tracking a Pregnancy</option>
+          </select>
+        </div>
+        <div id="settings-baby-section">
+          <div class="form-row">
+            <label>Baby's Name:</label>
+            <input type="text" id="settings-name" style="width:200px">
+          </div>
+          <div class="form-row">
+            <label>Baby's Birthday:</label>
+            <input type="date" id="settings-dob">
+          </div>
+        </div>
+        <div id="settings-preg-section" style="display:none">
+          <div class="form-row">
+            <label>Due Date:</label>
+            <input type="date" id="settings-due">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="saveSettings()">&#128190; SAVE SETTINGS</button>
+      </div>
+      <hr class="fancy">
+      <div class="tracker-form" style="background:#ffe8e8;border-color:#cc0000">
+        <h3 style="color:#880000">&#9888; DANGER ZONE</h3>
+        <p style="font-size:0.9em">Delete all your data. This cannot be undone. <em>(Just like parenthood itself.)</em></p>
+        <button onclick="clearAllData()" style="background:linear-gradient(to bottom,#dd0000,#880000);color:white;font-family:'Comic Sans MS',cursive;font-weight:bold;padding:7px 16px;border:2px outset #ff4444;cursor:pointer">
+          &#128465; DELETE ALL DATA
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+
+  <!-- RIGHT SIDEBAR -->
+  <div id="sidebar-right">
+
+    <div class="sidebar-box">
+      <h3>&#128101; YOUR BABY</h3>
+      <div id="sidebar-baby-info" style="text-align:center">Loading...</div>
+    </div>
+
+    <div class="sidebar-box">
+      <h3>&#128204; TODAY AT A GLANCE</h3>
+      <div id="sidebar-today" style="font-size:0.85em"></div>
+    </div>
+
+    <div class="sidebar-box" style="text-align:center">
+      <h3>&#128187; VISITORS</h3>
+      <div class="hit-counter" id="hit-counter">000000</div>
+      <div style="font-size:0.78em;color:#777;margin-top:4px">hits since 1997</div>
+    </div>
+
+    <div class="sidebar-box" style="text-align:center">
+      <h3>&#9742; REAL EMERGENCIES</h3>
+      <p style="font-size:0.85em"><strong>Your pediatrician's number is on your fridge.</strong></p>
+      <p style="font-size:0.82em">If you don't have it memorized, write it down now. This website is not a doctor.</p>
+      <p style="font-size:0.82em;color:#880000"><strong>Call 911 for true emergencies.</strong></p>
+    </div>
+
+  </div>
+
+</div><!-- /main-layout -->
+
+<!-- RESPONSE POPUP -->
+<div id="response-popup">
+  <div class="popup-icon" id="popup-icon">&#127807;</div>
+  <h3 id="popup-title">LOGGED!</h3>
+  <p id="popup-message"></p>
+  <div class="popup-source" id="popup-source"></div>
+  <br>
+  <button id="response-close" onclick="closePopup()">&#10006; OK, GOT IT</button>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <strong>&#127807; LITTLE RADISH &#127807;</strong> &mdash; The Original Baby Tracker on the World Wide Web
+  <span class="footer-divider">|</span> Est. 1997
+  <span class="footer-divider">|</span> <a href="#">About</a>
+  <span class="footer-divider">|</span> <a href="#">Contact the Webmaster</a>
+  <span class="footer-divider">|</span> <a href="#">Join Our Mailing List</a>
+  <br>
+  <em>Best viewed in Netscape Navigator 4.0 at 800&times;600 resolution.</em>
+  <span class="footer-divider">|</span> <em>This site is FRAMES-FREE!</em>
+  <span class="footer-divider">|</span> <em>Bobby Approved &#9745;</em>
+  <br>
+  <small>
+    Little Radish is a parody application providing entertainment only.
+    Nothing here constitutes medical advice. Seriously, call your pediatrician.
+    &copy; 1997&ndash;<span id="footer-year"></span> Little Radish Productions, Inc. All rights reserved. Do not redistribute without permission.
+    <br>This page was last updated: <span id="footer-date"></span>
+  </small>
+</div>
+
+<script>
+// =============================================================
+//  LITTLE RADISH — Baby Tracker
+//  "Because your baby doesn't need an algorithm."
+// =============================================================
+
+// ---- DATA -------------------------------------------------------
+let appState = {
+  mode: null,       // 'baby' | 'pregnancy'
+  babyName: '',
+  babyDob: '',
+  dueDate: '',
+  hitCount: 1000
+};
+let logs = { feeds: [], sleeps: [], diapers: [], growth: [] };
+
+// ---- RESPONSE POOLS ---------------------------------------------
+const RESPONSES = {
+  feed: [
+    { icon:"&#127868;", title:"Fed!", msg:"Baby ate. You can stop worrying. For now. Baby will inform you when it's time again — loudly.", src:"Parenting, since the Paleolithic." },
+    { icon:"&#127868;", title:"Logged!", msg:"In 1987, parents called this 'feeding the baby.' It worked then too. No subscription required.", src:"Your mother, probably." },
+    { icon:"&#127868;", title:"Excellent Work!", msg:"Your baby consumed nutrients. This is going well. At this rate, the baby will definitely not starve.", src:"Common sense, available since forever." },
+    { icon:"&#127868;", title:"Feeding Noted!", msg:"Whether breast or bottle, fed is best. Your grandmother fed several children without an app and everyone survived.", src:"Every pediatrician, 1945–present." },
+    { icon:"&#127868;", title:"Yep, That's a Feeding!", msg:"You could pay $9.99/month for a berry-named app to tell you this, or you could just... know your baby ate.", src:"Little Radish Economics Dept." },
+    { icon:"&#127868;", title:"Nutritional Event Logged!", msg:"The cavemen raised babies on mammoth milk and pure instinct. You have the internet and a support system. You've got this.", src:"Anthropology, loosely cited." },
+    { icon:"&#127868;", title:"Baby: Satisfied!", msg:"Cluster feeding? Growth spurt? Both normal. Your body (or your formula can) knows what it's doing.", src:"La Leche League, 1988 pamphlet." },
+    { icon:"&#127868;", title:"One More for the Log!", msg:"Babies eat. Then they eat again. Then again. This continues for approximately 18 years, changing only in cost and complexity.", src:"A tired parent, circa 1993." }
+  ],
+  sleep: [
+    { icon:"&#128564;", title:"Baby Is Sleeping!", msg:"You may also sleep. This is allowed. Napping is not laziness — it is a medical necessity at this stage.", src:"Sleep science, common sense." },
+    { icon:"&#128564;", title:"Sleep Recorded!", msg:"The baby will wake up when the baby wakes up. No app, no sound machine, no sleep consultant can fully change this.", src:"The Universal Baby FAQ." },
+    { icon:"&#128564;", title:"Zzz...", msg:"'Sleep when the baby sleeps.' This has been parenting advice since before electricity, and it still works.", src:"Your mother. And her mother. And her mother." },
+    { icon:"&#128564;", title:"Rest Noted!", msg:"Some babies sleep through the night at 6 weeks. Others don't until age 2. Both groups graduate high school. Promise.", src:"National Institute of Baby Chill." },
+    { icon:"&#128564;", title:"Sweet Dreams!", msg:"Before the year 2000, no parent knew the exact duration of their baby's naps to the minute. The babies were all fine.", src:"Pre-app history, 10,000 BC–1999 AD." },
+    { icon:"&#128564;", title:"Nap Logged!", msg:"Tip from 1985: put the baby down, take a shower, eat something that isn't crackers, breathe. You deserve it.", src:"Practical Parenting Magazine, 1985." },
+    { icon:"&#128564;", title:"Baby Is Down!", msg:"This is your window. Use it wisely. Wisely means: sleep, eat, shower, or stare at the wall in peaceful silence.", src:"Experienced parent, every generation." },
+    { icon:"&#128564;", title:"Rest Recorded!", msg:"Night wakings are normal for months. Years, even. You will not always be this tired. The finish line exists.", src:"Every parent who survived infancy." }
+  ],
+  diaper: [
+    { icon:"&#128118;", title:"Changed!", msg:"Wet diaper: normal. Changed: correct. You have completed the task. You are a natural.", src:"Diapering Manual, 1982." },
+    { icon:"&#128118;", title:"Diaper Logged!", msg:"In 1983, parents confirmed things were going well by counting wet diapers on their fingers. This is that, but with more servers.", src:"Pre-internet parenting, verified." },
+    { icon:"&#128118;", title:"Nature Calls!", msg:"The diaper has been attended to. Your baby's plumbing is operational. This is, genuinely, good news.", src:"Pediatric gastroenterology, simplified." },
+    { icon:"&#128118;", title:"Change Complete!", msg:"Dirty diaper logged. Verdict: everything is working correctly. Your baby is eating and digesting. Congratulations.", src:"Dr. Spock's Complete Baby Guide, 1968 ed." },
+    { icon:"&#128118;", title:"Another One Handled!", msg:"Wet and dirty diapers are the number one sign that a baby is fed and hydrated. You are tracking the right thing.", src:"What to Expect the First Year, 1989." },
+    { icon:"&#128118;", title:"Logged!", msg:"Approximately 2,500 diaper changes in the first year. You will not remember most of them. This is a kindness from your brain.", src:"Little Radish Statistical Estimates." },
+    { icon:"&#128118;", title:"Diaper: Handled!", msg:"You saw the problem. You addressed the problem. The problem is resolved. This is excellent parenting, start to finish.", src:"Problem-solving, applied to babies." }
+  ],
+  growth: [
+    { icon:"&#128200;", title:"Baby Grew!", msg:"As expected. That's what babies do. They get bigger. You're watching it happen in real time. Pretty cool, honestly.", src:"Biology." },
+    { icon:"&#128200;", title:"Measurement Logged!", msg:"Growth charts were invented in 1977. Before that, babies just grew anyway.", src:"The history of percentiles." },
+    { icon:"&#128200;", title:"Stats Recorded!", msg:"Your baby is growing. This is correct behavior for a baby. Your job is to notice and enjoy it, not optimize it.", src:"Pediatrics, somewhat relaxed edition." },
+    { icon:"&#128200;", title:"Numbers Are In!", msg:"Your pediatrician has a medical degree, a scale, and office hours. Trust the checkup schedule. They'll flag anything real.", src:"Every pediatrician, always." },
+    { icon:"&#128200;", title:"Growth Noted!", msg:"The 50th percentile means half of babies are bigger. That's what percentile means. It is not a grade. Your baby isn't competing.", src:"Statistics 101, applied to babies." },
+    { icon:"&#128200;", title:"Logged!", msg:"Between now and age 18, your child will outgrow approximately 47 pairs of shoes. This is normal and expensive.", src:"Little Radish Financial Planning Division." },
+    { icon:"&#128200;", title:"Growing Nicely!", msg:"Baby is the size they are. This is their correct size. Bodies come in all sizes and that starts at birth.", src:"Every reasonable doctor since 1960." }
+  ]
+};
+
+// ---- EXPERT ADVICE POOL -----------------------------------------
+const EXPERT_ADVICE = [
+  { q:"Is my baby crying too much?", a:"Babies cry. That is how they communicate 100% of their needs, including hunger, tiredness, gas, boredom, temperature, loneliness, and 'I just felt like it.' You are not doing anything wrong. Check the obvious things in order: hungry, wet, tired, gassy, temperature. That covers about 95% of crying." },
+  { q:"Why won't my baby sleep?", a:"Because they are a baby. Babies are not developmentally designed to sleep through the night — that's a recent cultural expectation, not a biological one. The 'sleeping through the night by 3 months' thing was largely invented by formula companies in the 1950s. Your baby is normal." },
+  { q:"Am I feeding enough?", a:"Is the baby having wet diapers? Is the baby gaining weight (even slowly) at checkups? Is the baby sometimes satisfied? Then yes, almost certainly. A hungry baby will let you know. Loudly." },
+  { q:"Should I be on a schedule?", a:"Not necessarily. In the 1980s, strict 4-hour schedules were common. Then 'demand feeding' came back into vogue. The current evidence suggests feeding on demand works well for most babies. Follow the baby, not the clock, especially in the first 6 weeks." },
+  { q:"Why is my baby so gassy?", a:"Their digestive system is brand new and still figuring out how to process food outside of a womb. This is temporary. Bicycle legs, tummy time when awake, a gentle belly rub. It gets better around 3–4 months. Ask your pediatrician if it seems severe." },
+  { q:"Is my baby developing normally?", a:"Your pediatrician will do developmental screenings at well-child visits. These exist precisely so you don't have to guess. That's what those appointments are for. Go to the checkups. Ask questions there. That's the system, and it works." },
+  { q:"Should I worry about screen time?", a:"For babies under 18 months? The TV on in the background never hurt anyone, and neither did the occasional Baby Einstein video. The 'no screens ever' guidance was developed in the 2000s and the research is still evolving. Use your judgment." },
+  { q:"My baby hasn't rolled over yet.", a:"Babies roll over somewhere between 2 and 6 months, typically. Some skip rolling entirely and go straight to sitting. Premature babies should be evaluated on adjusted age. Mention it at your next checkup if you're concerned, but don't google it at 2am." },
+  { q:"Is cluster feeding normal?", a:"Yes. Completely normal, especially in the evenings during growth spurts. Your baby is trying to increase your milk supply or tank up before a longer sleep stretch. It is exhausting. It is temporary. Order pizza tonight." },
+  { q:"Should I be tracking all of this?", a:"You're asking the right question. Track what helps you feel informed and calm. Stop tracking if it makes you anxious. The best baby tracker is a fed, loved baby and a parent who trusts their instincts. You had those instincts before you downloaded any apps." },
+  { q:"Is my baby eating enough solid food?", a:"Before 6 months: they don't need solids at all. From 6–12 months: food before one is just for fun — breast milk or formula is still the main nutrition. Don't stress about how much they eat. Offer it, let them explore, move on." },
+  { q:"Why is everyone else's baby sleeping through the night?", a:"They're not. Or they were and then they stopped. Or the parents are presenting a curated highlight reel. Sleep regressions happen at 4 months, 6 months, 8–10 months, 12 months, 18 months, and 2 years. Solidarity." }
+];
+
+// ---- 80s/90s SIDEBAR WISDOM ------------------------------------
+const SIDEBAR_WISDOM = [
+  { text: '"Trust yourself. You know more than you think you do."', src: '— Dr. Benjamin Spock, Baby and Child Care (1946)' },
+  { text: '"Is the baby breathing? Is the baby eating? Is the baby making wet diapers? You\'re doing it."', src: '— Condensed from every pediatrician ever' },
+  { text: 'Your grandmother raised children without Wi-Fi, sleep trackers, or a Facebook group. You can too.', src: '— Little Radish Philosophy Dept.' },
+  { text: '"The best thing you can do for a fussy baby is stay calm yourself."', src: '— T. Berry Brazelton, MD, Touchpoints (1992)' },
+  { text: '"It gets easier." It also gets harder in different ways. But it always gets easier first.', src: '— Every parent who has been through it' },
+  { text: 'The baby monitor was invented in 1937. Before that, parents used their ears. Both methods work.', src: '— History of baby surveillance.' },
+  { text: '"A baby is a loud noise at one end and no sense of responsibility at the other."', src: '— Ronald Knox (attributed), quoted in 1992 parenting humor books' },
+  { text: '"Don\'t compare your behind-the-scenes to someone else\'s highlight reel."', src: '— Steve Furtick, but applicable to parenting groups, 1998–present' },
+  { text: 'No one has ever regretted holding their baby too much in the first year.', src: '— Universal parenting truth' },
+  { text: '"Cleaning the house while the kids are still growing is like shoveling the walk before it stops snowing."', src: '— Phyllis Diller, 1970s comedian, still relevant' },
+  { text: 'Humans have successfully raised babies in ice age conditions, on the Serengeti, in medieval cities, in submarines, and in space. Your baby will be fine.', src: '— Little Radish Historical Research Division' },
+  { text: '"I think that\'s the essence of good parenting — try to make your kid\'s life better than yours was."', src: '— General sentiment, parenting books, 1985–1995' }
+];
+
+let wisdomIndex = 0;
+
+// ---- PREGNANCY SIZE DATA ----------------------------------------
+const PREG_SIZES = {
+  4:  { size: "a poppy seed",     vintage: "like the ones on a New York deli bagel" },
+  5:  { size: "a sesame seed",    vintage: "as found on a McDonald's bun" },
+  6:  { size: "a lentil",         vintage: "like in your mother-in-law's soup" },
+  7:  { size: "a blueberry",      vintage: "(no relation to berry-themed baby apps)" },
+  8:  { size: "a raspberry",      vintage: "about the size of the eraser on a Ticonderoga #2" },
+  9:  { size: "a grape",          vintage: "the whole grape, not just the Welch's juice" },
+  10: { size: "a kumquat",        vintage: "ask someone at the grocery store what this is" },
+  11: { size: "a fig",            vintage: "like a Fig Newton, without the cookie part" },
+  12: { size: "a lime",           vintage: "the garnish you're not putting in drinks right now" },
+  13: { size: "a peach",          vintage: "as seen on Georgia license plates" },
+  14: { size: "a nectarine",      vintage: "a peach's less fuzzy cousin" },
+  15: { size: "an apple",         vintage: "the fruit — Apple computers are much larger" },
+  16: { size: "an avocado",       vintage: "which in 1992 cost 49 cents, not $1.79" },
+  17: { size: "a pear",           vintage: "the Bosc variety, for specificity" },
+  18: { size: "a sweet potato",   vintage: "not a yam — there is a difference" },
+  19: { size: "a mango",          vintage: "tropical, exotic, and increasingly available at Kroger" },
+  20: { size: "a banana",         vintage: "as seen in the Chiquita ads" },
+  21: { size: "a carrot",         vintage: "a full-size carrot — baby carrots were invented in 1986" },
+  22: { size: "a papaya",         vintage: "imported from Mexico, available at your local HEB" },
+  23: { size: "a large mango",    vintage: "they grow fast now" },
+  24: { size: "an ear of corn",   vintage: "the kind at a summer cookout" },
+  25: { size: "a rutabaga",       vintage: "nobody is sure what these are but babies grow to this size" },
+  26: { size: "a head of lettuce",vintage: "the iceberg kind from a 1990s restaurant salad" },
+  27: { size: "a cauliflower",    vintage: "an underappreciated vegetable" },
+  28: { size: "an eggplant",      vintage: "in 1997 this was just a vegetable, not an emoji" },
+  29: { size: "a butternut squash", vintage: "heavier than it looks; so is the baby" },
+  30: { size: "a large cabbage",  vintage: "not a Cabbage Patch Doll — yet" },
+  31: { size: "a pineapple",      vintage: "yes, that big. You're amazing." },
+  32: { size: "a jicama",         vintage: "or, roughly, a Speak & Spell if that helps" },
+  33: { size: "a pineapple (again)", vintage: "still growing. Still amazing." },
+  34: { size: "a cantaloupe",     vintage: "the kind at every continental breakfast" },
+  35: { size: "a honeydew melon", vintage: "nearly there" },
+  36: { size: "a head of romaine lettuce", vintage: "which is funny, given Cabbage Patch Dolls exist" },
+  37: { size: "a bunch of Swiss chard", vintage: "it's getting very cozy in there" },
+  38: { size: "a leek",           vintage: "long and ready to meet you" },
+  39: { size: "a mini watermelon",vintage: "your body is incredible and don't let anyone tell you otherwise" },
+  40: { size: "a small pumpkin",  vintage: "approximately 6–9 lbs, but it feels like a bowling ball" },
+  41: { size: "a pumpkin (you're overdue)", vintage: "which is completely normal. They come when they're ready." },
+  42: { size: "a very patient pumpkin", vintage: "talk to your doctor about your options. You've got this." }
+};
+
+const PREG_WISDOM = [
+  "Nausea in the first trimester is miserable, normal, and temporary. Ginger ale and saltines. This advice predates the internet and still works.",
+  "Heartburn means the baby has hair. (Old wives' tale — but sometimes true.)",
+  "Rest when you can. Eat when you can. Drink water. See your doctor. That's basically the whole guide to pregnancy from 1989.",
+  "Your body knows what it's doing. It's been practicing this for 200,000 years.",
+  "You will be offered approximately 47 opinions about your pregnancy by strangers. You are not required to accept any of them.",
+  "The mucus plug is exactly what it sounds like and you don't need to google it at 11pm.",
+  "Swelling in your feet and ankles is normal. Swelling in your face or hands — call your doctor.",
+  "You don't need to buy everything before the baby arrives. The baby needs: warmth, milk, diapers, and you. The rest is optional.",
+  "Braxton Hicks contractions are practice contractions. Real contractions have a pattern and get stronger. You'll know the difference.",
+  "Every pregnancy is different. Your sister's experience, your coworker's experience, your mother's experience — useful data, not your destiny."
+];
+
+// =================================================================
+//  INIT
+// =================================================================
+function init() {
+  loadData();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  document.getElementById('footer-date').textContent = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+
+  // Hit counter
+  let hits = parseInt(localStorage.getItem('lr_hits') || '1000');
+  hits += Math.floor(Math.random() * 3) + 1;
+  localStorage.setItem('lr_hits', hits);
+  document.getElementById('hit-counter').textContent = String(hits).padStart(6,'0');
+
+  wisdomIndex = Math.floor(Math.random() * SIDEBAR_WISDOM.length);
+  rotateSidebarWisdom();
+  applyWordArtStyle('home');
+
+  if (!appState.mode) {
+    showSetup();
+  } else {
+    refreshUI();
+    setTimeout(() => showTrowelBubble(0), 2200);
+  }
+
+  // Settings tab — sync mode selector
+  document.getElementById('settings-mode').addEventListener('change', function() {
+    document.getElementById('settings-baby-section').style.display = this.value === 'baby' ? '' : 'none';
+    document.getElementById('settings-preg-section').style.display = this.value === 'pregnancy' ? '' : 'none';
+  });
+}
+
+// =================================================================
+//  PERSISTENCE
+// =================================================================
+function loadData() {
+  try {
+    const s = localStorage.getItem('lr_state');
+    if (s) appState = { ...appState, ...JSON.parse(s) };
+    const l = localStorage.getItem('lr_logs');
+    if (l) logs = { feeds:[], sleeps:[], diapers:[], growth:[], ...JSON.parse(l) };
+  } catch(e) { console.warn('Could not load data', e); }
+}
+
+function saveData() {
+  localStorage.setItem('lr_state', JSON.stringify(appState));
+  localStorage.setItem('lr_logs', JSON.stringify(logs));
+}
+
+// =================================================================
+//  SETUP MODAL
+// =================================================================
+function showSetup() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('setup-dob').value = today;
+  document.getElementById('setup-due').value = today;
+  document.getElementById('setup-overlay').style.display = 'block';
+  document.getElementById('setup-modal').style.display = 'block';
+}
+
+function onSetupModeChange() {
+  const mode = document.getElementById('setup-mode-select').value;
+  document.getElementById('setup-baby-fields').style.display = mode === 'baby' ? '' : 'none';
+  document.getElementById('setup-preg-fields').style.display = mode === 'pregnancy' ? '' : 'none';
+}
+
+function saveSetup() {
+  const mode = document.getElementById('setup-mode-select').value;
+  appState.mode = mode;
+  if (mode === 'baby') {
+    appState.babyName = document.getElementById('setup-name').value.trim() || 'Baby';
+    appState.babyDob = document.getElementById('setup-dob').value;
+  } else {
+    appState.dueDate = document.getElementById('setup-due').value;
+    appState.babyName = '';
+  }
+  saveData();
+  document.getElementById('setup-overlay').style.display = 'none';
+  document.getElementById('setup-modal').style.display = 'none';
+  refreshUI();
+  setTimeout(() => showTrowelBubble(0), 1800);
+}
+
+// =================================================================
+//  TAB NAVIGATION
+// =================================================================
+function switchTab(name) {
+  applyWordArtStyle(name);
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  appState.currentTab = name;
+
+  if (name === 'home')      refreshHome();
+  if (name === 'feeding')   refreshFeedLog();
+  if (name === 'sleep')     refreshSleepLog();
+  if (name === 'diaper')    refreshDiaperLog();
+  if (name === 'growth')    refreshGrowthLog();
+  if (name === 'pregnancy') refreshPregnancy();
+  if (name === 'logbook')   refreshLogBook();
+  if (name === 'settings')  refreshSettings();
+
+  // Trowel ambush on certain tabs
+  if (TROWEL_TAB_MSGS && TROWEL_TAB_MSGS[name]) {
+    const pool = TROWEL_TAB_MSGS[name];
+    setTimeout(() => {
+      showTrowelBubble(0, pool[Math.floor(Math.random() * pool.length)]);
+    }, 380);
+  }
+}
+
+// =================================================================
+//  UTILITY
+// =================================================================
+function setNow(fieldId) {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById(fieldId).value = hh + ':' + mm;
+}
+
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function formatTime(t) {
+  if (!t) return '?';
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return h12 + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+}
+
+function ageString(dob) {
+  if (!dob) return '';
+  const birth = new Date(dob + 'T00:00:00');
+  const now = new Date();
+  const days = Math.floor((now - birth) / 86400000);
+  if (days < 0) return 'not born yet';
+  if (days < 14) return days + ' day' + (days !== 1 ? 's' : '') + ' old';
+  const weeks = Math.floor(days / 7);
+  if (weeks < 16) return weeks + ' week' + (weeks !== 1 ? 's' : '') + ' old';
+  const months = Math.floor(days / 30.44);
+  if (months < 24) return months + ' month' + (months !== 1 ? 's' : '') + ' old';
+  const years = Math.floor(months / 12);
+  const remMonths = months % 12;
+  return years + 'y ' + remMonths + 'mo old';
+}
+
+function rand(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getToday(arr) {
+  return arr.filter(e => e.date === todayStr());
+}
+
+// =================================================================
+//  SHOW RESPONSE POPUP
+// =================================================================
+function showResponse(type) {
+  const pool = RESPONSES[type];
+  const r = rand(pool);
+  document.getElementById('popup-icon').innerHTML    = r.icon;
+  document.getElementById('popup-title').textContent = r.title;
+  document.getElementById('popup-message').textContent = r.msg;
+  document.getElementById('popup-source').textContent = r.src;
+  document.getElementById('overlay').style.display = 'block';
+  document.getElementById('response-popup').style.display = 'block';
+}
+
+function closePopup() {
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('response-popup').style.display = 'none';
+}
+
+// =================================================================
+//  SIDEBAR WISDOM
+// =================================================================
+function rotateSidebarWisdom() {
+  const w = SIDEBAR_WISDOM[wisdomIndex % SIDEBAR_WISDOM.length];
+  document.getElementById('sidebar-wisdom-text').textContent = w.text;
+  document.getElementById('sidebar-wisdom-src').textContent = w.src;
+  wisdomIndex++;
+}
+
+// =================================================================
+//  REFRESH UI
+// =================================================================
+function refreshUI() {
+  refreshSidebarBaby();
+  refreshSidebarToday();
+  refreshHome();
+}
+
+function refreshSidebarBaby() {
+  const el = document.getElementById('sidebar-baby-info');
+  if (!appState.mode) { el.innerHTML = '<em>Not configured</em>'; return; }
+  if (appState.mode === 'baby') {
+    const name = appState.babyName || 'Baby';
+    const age  = ageString(appState.babyDob);
+    el.innerHTML = '<strong style="font-size:1.2em">' + name + '</strong><br><span style="font-size:0.9em;color:#555">' + age + '</span>';
+  } else {
+    const wk = getPregnancyWeek();
+    el.innerHTML = '<strong>Pregnancy</strong><br><span style="font-size:0.9em;color:#555">Week ' + wk + '</span>';
+  }
+}
+
+function refreshSidebarToday() {
+  const feeds   = getToday(logs.feeds).length;
+  const sleeps  = getToday(logs.sleeps).length;
+  const diapers = getToday(logs.diapers).length;
+  const totalSleepMins = getToday(logs.sleeps).reduce((acc, s) => acc + (s.durationMins || 0), 0);
+  const sh = Math.floor(totalSleepMins/60), sm = totalSleepMins % 60;
+  document.getElementById('sidebar-today').innerHTML =
+    '&#127868; Feedings: <strong>' + feeds + '</strong><br>' +
+    '&#128564; Sleep: <strong>' + sh + 'h ' + sm + 'm</strong><br>' +
+    '&#128118; Diapers: <strong>' + diapers + '</strong>';
+}
+
+function refreshHome() {
+  if (!appState.mode) return;
+  const name = appState.mode === 'baby' ? (appState.babyName || 'Baby') : 'Little One';
+
+  document.getElementById('home-greeting').textContent =
+    appState.mode === 'baby'
+      ? 'Hello, ' + name + '\'s family!'
+      : 'Hello, expecting parent!';
+
+  document.getElementById('home-subgreeting').textContent =
+    appState.mode === 'baby'
+      ? name + ' is ' + ageString(appState.babyDob) + '. They are doing great. So are you.'
+      : 'Week ' + getPregnancyWeek() + '. You\'re doing great. Seriously.';
+
+  const feeds   = getToday(logs.feeds).length;
+  const diapers = getToday(logs.diapers).length;
+  const totalSleepMins = getToday(logs.sleeps).reduce((acc, s) => acc + (s.durationMins || 0), 0);
+  const sh = Math.floor(totalSleepMins/60);
+  const total = logs.feeds.length + logs.sleeps.length + logs.diapers.length + logs.growth.length;
+
+  document.getElementById('stat-feeds').textContent   = feeds;
+  document.getElementById('stat-sleep').textContent   = sh + 'h';
+  document.getElementById('stat-diapers').textContent = diapers;
+  document.getElementById('stat-total').textContent   = total;
+
+  // Worry meter
+  const worryPct = Math.min(100, Math.floor((total / 50) * 100));
+  document.getElementById('worry-fill').style.width = worryPct + '%';
+  const worryLabels = [
+    [0,  "Just getting started. You're doing fine."],
+    [20, "Tracking away! Your baby appreciates the attention."],
+    [40, "Wow, you've been busy. Baby is thriving. So is this app."],
+    [60, "You've logged " + total + " events. Your baby has no idea. They love you anyway."],
+    [80, "At this rate, you know more about your baby's schedule than your baby does."],
+    [95, "You have logged " + total + " events. Friend, the baby is fine. You are fine. Consider closing the laptop."]
+  ];
+  let label = worryLabels[0][1];
+  for (const [threshold, text] of worryLabels) {
+    if (worryPct >= threshold) label = text;
+  }
+  document.getElementById('worry-label').textContent = label;
+}
+
+// =================================================================
+//  FEEDING
+// =================================================================
+function logFeed() {
+  const time   = document.getElementById('feed-time').value;
+  const type   = document.getElementById('feed-type').value;
+  const amount = document.getElementById('feed-amount').value.trim();
+  const notes  = document.getElementById('feed-notes').value.trim();
+  if (!time) { alert('Please enter a time.'); return; }
+
+  logs.feeds.push({ date: todayStr(), time, type, amount, notes });
+  saveData();
+  refreshFeedLog();
+  refreshUI();
+  showResponse('feed');
+  document.getElementById('feed-amount').value = '';
+  document.getElementById('feed-notes').value  = '';
+}
+
+function refreshFeedLog() {
+  const today = getToday(logs.feeds);
+  const el = document.getElementById('feed-log-today');
+  if (!today.length) { el.innerHTML = '<div class="log-empty">No feedings logged today yet.</div>'; return; }
+  el.innerHTML = today.slice().reverse().map(e => `
+    <div class="log-entry">
+      <span class="log-type">&#127868; ${formatFeedType(e.type)}</span>
+      <span class="log-time">${formatTime(e.time)}</span>
+      ${e.amount ? '<br><span>Amount/Duration: ' + e.amount + '</span>' : ''}
+      ${e.notes  ? '<div class="log-notes">' + e.notes + '</div>' : ''}
+    </div>`).join('');
+}
+
+function formatFeedType(t) {
+  return { 'breast-left':'Breast (Left)','breast-right':'Breast (Right)','breast-both':'Breast (Both)',
+           'formula':'Formula','pumped':'Pumped Milk','solids':'Solids' }[t] || t;
+}
+
+// =================================================================
+//  SLEEP
+// =================================================================
+function logSleep() {
+  const start    = document.getElementById('sleep-start').value;
+  const end      = document.getElementById('sleep-end').value;
+  const type     = document.getElementById('sleep-type').value;
+  const location = document.getElementById('sleep-location').value;
+  if (!start) { alert('Please enter a start time.'); return; }
+
+  let durationMins = 0;
+  if (start && end) {
+    const [sh,sm] = start.split(':').map(Number);
+    const [eh,em] = end.split(':').map(Number);
+    let startMin = sh*60+sm, endMin = eh*60+em;
+    if (endMin < startMin) endMin += 24*60; // overnight
+    durationMins = Math.max(0, endMin - startMin);
+  }
+
+  logs.sleeps.push({ date: todayStr(), start, end, type, location, durationMins });
+  saveData();
+  refreshSleepLog();
+  refreshUI();
+  showResponse('sleep');
+}
+
+function refreshSleepLog() {
+  const today = getToday(logs.sleeps);
+  const el = document.getElementById('sleep-log-today');
+  const totalMins = today.reduce((a,s) => a+s.durationMins, 0);
+  const th = Math.floor(totalMins/60), tm = totalMins%60;
+
+  if (!today.length) { el.innerHTML = '<div class="log-empty">No sleep logged today yet.</div>'; return; }
+  el.innerHTML =
+    '<p style="font-size:0.88em;color:#000080"><strong>Total today:</strong> ' + th + 'h ' + tm + 'm</p>' +
+    today.slice().reverse().map(e => `
+    <div class="log-entry">
+      <span class="log-type">&#128564; ${e.type === 'nap' ? 'Nap' : 'Night Sleep'}</span>
+      <span class="log-time">${formatTime(e.start)}${e.end ? ' – ' + formatTime(e.end) : ''}</span>
+      <br><span style="font-size:0.85em">
+        ${e.durationMins ? Math.floor(e.durationMins/60)+'h '+e.durationMins%60+'m' : ''}
+        ${e.location ? ' &bull; ' + capitalize(e.location) : ''}
+      </span>
+    </div>`).join('');
+}
+
+// =================================================================
+//  DIAPER
+// =================================================================
+function logDiaper() {
+  const time  = document.getElementById('diaper-time').value;
+  const type  = document.getElementById('diaper-type').value;
+  const notes = document.getElementById('diaper-notes').value.trim();
+  if (!time) { alert('Please enter a time.'); return; }
+
+  logs.diapers.push({ date: todayStr(), time, type, notes });
+  saveData();
+  refreshDiaperLog();
+  refreshUI();
+  showResponse('diaper');
+  document.getElementById('diaper-notes').value = '';
+}
+
+function refreshDiaperLog() {
+  const today = getToday(logs.diapers);
+  const el = document.getElementById('diaper-log-today');
+  if (!today.length) { el.innerHTML = '<div class="log-empty">No diapers logged today. (Lucky you.)</div>'; return; }
+  const wet   = today.filter(d => d.type === 'wet' || d.type === 'both').length;
+  const dirty = today.filter(d => d.type === 'dirty' || d.type === 'both').length;
+  el.innerHTML =
+    '<p style="font-size:0.88em;color:#000080"><strong>Today:</strong> ' + today.length + ' total &bull; ' + wet + ' wet &bull; ' + dirty + ' dirty</p>' +
+    today.slice().reverse().map(e => `
+    <div class="log-entry">
+      <span class="log-type">&#128118; ${formatDiaperType(e.type)}</span>
+      <span class="log-time">${formatTime(e.time)}</span>
+      ${e.notes ? '<div class="log-notes">' + e.notes + '</div>' : ''}
+    </div>`).join('');
+}
+
+function formatDiaperType(t) {
+  return { wet:'Wet', dirty:'Dirty', both:'Wet + Dirty', dry:'Dry (checked)' }[t] || t;
+}
+
+// =================================================================
+//  GROWTH
+// =================================================================
+function logGrowth() {
+  const date   = document.getElementById('growth-date').value || todayStr();
+  const lbs    = parseFloat(document.getElementById('growth-lbs').value)    || 0;
+  const oz     = parseFloat(document.getElementById('growth-oz').value)     || 0;
+  const height = parseFloat(document.getElementById('growth-height').value) || 0;
+  const head   = parseFloat(document.getElementById('growth-head').value)   || 0;
+  if (!lbs && !height && !head) { alert('Please enter at least one measurement.'); return; }
+
+  logs.growth.push({ date, lbs, oz, height, head });
+  saveData();
+  refreshGrowthLog();
+  refreshUI();
+  showResponse('growth');
+  ['growth-lbs','growth-oz','growth-height','growth-head'].forEach(id => document.getElementById(id).value = '');
+}
+
+function refreshGrowthLog() {
+  const el = document.getElementById('growth-log');
+  if (!logs.growth.length) { el.innerHTML = '<div class="log-empty">No measurements logged yet.</div>'; return; }
+  el.innerHTML = '<table class="data-table"><thead><tr><th>Date</th><th>Weight</th><th>Length</th><th>Head</th></tr></thead><tbody>' +
+    logs.growth.slice().reverse().map(e => `<tr>
+      <td>${e.date}</td>
+      <td>${e.lbs || e.oz ? (e.lbs || 0) + ' lbs ' + (e.oz || 0) + ' oz' : '—'}</td>
+      <td>${e.height ? e.height + '"' : '—'}</td>
+      <td>${e.head ? e.head + ' cm' : '—'}</td>
+    </tr>`).join('') + '</tbody></table>';
+}
+
+// =================================================================
+//  PREGNANCY
+// =================================================================
+function getPregnancyWeek() {
+  if (!appState.dueDate) return 0;
+  const due  = new Date(appState.dueDate + 'T00:00:00');
+  const today = new Date();
+  const daysToGo  = Math.ceil((due - today) / 86400000);
+  const daysAlong = 280 - daysToGo;
+  const week = Math.max(1, Math.min(42, Math.floor(daysAlong / 7)));
+  return week;
+}
+
+function refreshPregnancy() {
+  const el = document.getElementById('preg-content');
+  if (appState.mode !== 'pregnancy' && !appState.dueDate) {
+    el.innerHTML = '<p style="text-align:center">Switch to pregnancy mode in <strong>Settings</strong> and enter your due date to use this tracker.</p>';
+    return;
+  }
+  const week = getPregnancyWeek();
+  const sizeData = PREG_SIZES[week] || PREG_SIZES[40];
+  const trimester = week <= 13 ? '1st Trimester' : week <= 26 ? '2nd Trimester' : '3rd Trimester';
+  const wisdom = rand(PREG_WISDOM);
+
+  el.innerHTML = `
+    <div class="pregnancy-week-box">
+      <div class="week-label">You are in:</div>
+      <div class="week-number">Week ${week}</div>
+      <div style="margin:8px 0">
+        <span class="trimester-badge">${trimester}</span>
+      </div>
+      <div class="size-comparison">
+        &#127807; Your baby is approximately the size of <strong>${sizeData.size}</strong><br>
+        <small style="font-style:normal;color:#666">(${sizeData.vintage})</small>
+      </div>
+      ${appState.dueDate ? `<p style="font-size:0.9em;color:#555">Due date: <strong>${new Date(appState.dueDate+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</strong></p>` : ''}
+    </div>
+    <div class="preg-wisdom">
+      <strong>&#128218; Advice from 1989:</strong><br>
+      <em>${wisdom}</em>
+    </div>
+    <hr class="fancy">
+    <h3 style="font-family:Impact,sans-serif;color:#000080">WEEK-BY-WEEK GUIDE (THE SHORT VERSION)</h3>
+    <table class="data-table">
+      <thead><tr><th>Weeks</th><th>What's Happening</th><th>What You Need to Know</th></tr></thead>
+      <tbody>
+        <tr><td>1–4</td><td>Implantation, cell division</td><td>Folic acid. Start now if you haven't. Call your OB.</td></tr>
+        <tr><td>5–8</td><td>Heart beating, facial features forming</td><td>Nausea is miserable and temporary. Ginger. Crackers. Solidarity.</td></tr>
+        <tr><td>9–12</td><td>Organs developing, limbs moving</td><td>First trimester screening. Fatigue is real. Rest.</td></tr>
+        <tr><td>13–16</td><td>Second trimester begins. Energy often improves.</td><td>Anatomy scan coming up. This is usually the "good" trimester.</td></tr>
+        <tr><td>17–20</td><td>You may feel movement (quickening)</td><td>That fluttery feeling is the baby. Yes, really.</td></tr>
+        <tr><td>21–27</td><td>Baby viable outside womb with support</td><td>Glucose test around week 24–28. Drink water.</td></tr>
+        <tr><td>28–36</td><td>Third trimester. Baby gains fat and weight.</td><td>Hospital bag. Birth plan. Car seat installed. That's the list.</td></tr>
+        <tr><td>37–40</td><td>"Full term." Baby is ready.</td><td>Any time now. Your body knows what to do.</td></tr>
+        <tr><td>41–42</td><td>Overdue. Very common.</td><td>Talk to your OB. Babies arrive when they're ready.</td></tr>
+      </tbody>
+    </table>`;
+}
+
+// =================================================================
+//  LOG BOOK
+// =================================================================
+function refreshLogBook() {
+  const all = [];
+  logs.feeds.forEach(e   => all.push({ ts: e.date+'T'+(e.time||'00:00'), label: '&#127868; Feeding — ' + formatFeedType(e.type) + (e.amount ? ' (' + e.amount + ')' : ''), notes: e.notes }));
+  logs.sleeps.forEach(e  => all.push({ ts: e.date+'T'+(e.start||'00:00'), label: '&#128564; Sleep — ' + (e.type === 'nap' ? 'Nap' : 'Night') + (e.durationMins ? ' (' + Math.floor(e.durationMins/60) + 'h ' + e.durationMins%60 + 'm)' : ''), notes: '' }));
+  logs.diapers.forEach(e => all.push({ ts: e.date+'T'+(e.time||'00:00'), label: '&#128118; Diaper — ' + formatDiaperType(e.type), notes: e.notes }));
+  logs.growth.forEach(e  => all.push({ ts: e.date+'T00:00', label: '&#128200; Growth — ' + (e.lbs||0) + ' lbs ' + (e.oz||0) + ' oz' + (e.height ? ', ' + e.height + '"' : ''), notes: '' }));
+
+  all.sort((a,b) => b.ts.localeCompare(a.ts));
+  const el = document.getElementById('logbook-content');
+  if (!all.length) { el.innerHTML = '<div class="log-empty">No entries yet. Go log something! Or don\'t. Your baby is fine either way.</div>'; return; }
+  el.innerHTML = all.slice(0, 50).map(e => `
+    <div class="log-entry">
+      <span class="log-type">${e.label}</span>
+      <span class="log-time">${e.ts.replace('T', ' ')}</span>
+      ${e.notes ? '<div class="log-notes">' + e.notes + '</div>' : ''}
+    </div>`).join('') + (all.length > 50 ? '<p style="text-align:center;color:#888;font-size:0.85em">Showing most recent 50 entries of ' + all.length + ' total.</p>' : '');
+}
+
+// =================================================================
+//  ADVICE / EXPERT
+// =================================================================
+function askExpert() {
+  const item = rand(EXPERT_ADVICE);
+  const el = document.getElementById('expert-answer');
+  el.style.display = 'block';
+  el.innerHTML = '<strong>Q: ' + item.q + '</strong><br><br>' + item.a;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// =================================================================
+//  SETTINGS
+// =================================================================
+function refreshSettings() {
+  document.getElementById('settings-mode').value = appState.mode || 'baby';
+  document.getElementById('settings-name').value = appState.babyName || '';
+  document.getElementById('settings-dob').value  = appState.babyDob || '';
+  document.getElementById('settings-due').value  = appState.dueDate || '';
+  const isBaby = (appState.mode || 'baby') === 'baby';
+  document.getElementById('settings-baby-section').style.display = isBaby ? '' : 'none';
+  document.getElementById('settings-preg-section').style.display = isBaby ? 'none' : '';
+}
+
+function saveSettings() {
+  appState.mode      = document.getElementById('settings-mode').value;
+  appState.babyName  = document.getElementById('settings-name').value.trim() || 'Baby';
+  appState.babyDob   = document.getElementById('settings-dob').value;
+  appState.dueDate   = document.getElementById('settings-due').value;
+  saveData();
+  refreshUI();
+  alert('Settings saved! &#127807;');
+}
+
+function clearAllData() {
+  if (!confirm('Delete ALL your data? This cannot be undone.\n\n(Your baby will be fine. This is just data.)')) return;
+  logs = { feeds:[], sleeps:[], diapers:[], growth:[] };
+  appState.mode = null;
+  saveData();
+  location.reload();
+}
+
+// ---- HELPERS ----
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+// =================================================================
+//  WORDART STYLES — 9 authentic Word 97 presets, one per tab
+// =================================================================
+(function() {
+  // T: one <text> element centered at (x,y), optional extra attrs
+  function T(x, y, fill, extra) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle"'
+      + ' font-family="Impact,\'Arial Black\',sans-serif"'
+      + ' font-size="72" letter-spacing="3"'
+      + (extra ? ' ' + extra : '')
+      + ' fill="' + fill + '">LITTLE RADISH</text>';
+  }
+  // S: full SVG wrapper with defs + body
+  function S(h, defs, body) {
+    return '<svg id="title-wordart" class="wa-enter" viewBox="0 0 720 ' + h + '"'
+      + ' xmlns="http://www.w3.org/2000/svg"'
+      + ' style="width:100%;height:auto;max-height:92px;display:block">'
+      + (defs ? '<defs>' + defs + '</defs>' : '') + body + '</svg>';
+  }
+  // LS: long diagonal shadow — many stacked offset copies
+  function LS(steps, r, g, b) {
+    var s = '';
+    for (var i = steps; i >= 1; i--) {
+      var a = (0.04 + 0.52 * (steps - i + 1) / steps).toFixed(2);
+      s += T(360 + i, 80 + i, 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')');
+    }
+    return s;
+  }
+  // LG: linear gradient shorthand
+  function LG(id, x1, y1, x2, y2, stops, units) {
+    units = units || 'userSpaceOnUse';
+    return '<linearGradient id="' + id + '" gradientUnits="' + units + '"'
+      + ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">'
+      + stops + '</linearGradient>';
+  }
+  function stop(pct, color) { return '<stop offset="' + pct + '" stop-color="' + color + '"/>'; }
+
+  window.WORDART_STYLES = {
+
+    // 1. HOME — Flat rainbow, left-right gradient, simple drop shadow
+    home: S(100,
+      LG('wa-hg', 50, 0, 670, 0,
+        stop('0%','#ff0000') + stop('17%','#ff8800') + stop('33%','#ffee00')
+        + stop('50%','#00cc00') + stop('67%','#0044ff') + stop('83%','#9900cc') + stop('100%','#ff0066')),
+      T(365, 85, 'rgba(20,0,20,0.42)')
+      + T(360, 80, 'url(#wa-hg)', 'stroke="white" stroke-width="5" paint-order="stroke fill"')
+    ),
+
+    // 2. FEEDING — Fire gradient (bottom red → top yellow) + 3D extrusion down-right
+    feeding: S(110,
+      LG('wa-fg', 0, 80, 0, 15,
+        stop('0%','#cc0000') + stop('40%','#ff5500') + stop('80%','#ff9900') + stop('100%','#ffee00')),
+      T(368,88,'#060000') + T(367,87,'#160000') + T(366,86,'#2c0000')
+      + T(365,85,'#480000') + T(364,84,'#680000') + T(363,83,'#8c0000')
+      + T(362,82,'#b01200') + T(361,81,'#cc2800')
+      + T(360, 80, 'url(#wa-fg)', 'stroke="rgba(255,180,0,0.2)" stroke-width="1.5" paint-order="stroke fill"')
+    ),
+
+    // 3. SLEEP — Midnight navy → cyan, neon glow filter behind text
+    sleep: S(104,
+      LG('wa-sg', 50, 0, 670, 0,
+        stop('0%','#000022') + stop('30%','#0033aa') + stop('65%','#0077ff') + stop('100%','#00ccff'))
+      + '<filter id="wa-sglow" x="-8%" y="-40%" width="116%" height="180%">'
+      + '<feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>'
+      + '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+      + '</filter>',
+      T(360, 80, '#0088ff', 'filter="url(#wa-sglow)" opacity="0.8"')
+      + T(360, 80, 'url(#wa-sg)', 'stroke="#00eeff" stroke-width="1.5" paint-order="stroke fill"')
+    ),
+
+    // 4. DIAPER — Toxic lime green, thick black outline, yellow shadow
+    diaper: S(100, '',
+      T(366, 86, '#aabb00', 'opacity="0.85"')
+      + T(360, 80, '#33ee00', 'stroke="#000" stroke-width="7" paint-order="stroke fill"')
+    ),
+
+    // 5. GROWTH — Chrome/silver metallic, vertical light-dark-light gradient
+    growth: S(100,
+      LG('wa-cg', 0, 14, 0, 82,
+        stop('0%','#ffffff') + stop('22%','#dddddd') + stop('44%','#777777')
+        + stop('60%','#cccccc') + stop('82%','#eeeeee') + stop('100%','#aaaaaa')),
+      T(365, 85, 'rgba(0,0,0,0.55)')
+      + T(360, 80, 'url(#wa-cg)', 'stroke="#888" stroke-width="1.5"')
+    ),
+
+    // 6. PREGNANCY — Hot pink → violet, white knockout outline
+    pregnancy: S(100,
+      LG('wa-pg', 50, 0, 670, 0,
+        stop('0%','#ff44cc') + stop('45%','#dd22aa') + stop('100%','#9933ff')),
+      T(363, 83, 'rgba(160,0,140,0.32)')
+      + T(360, 80, 'url(#wa-pg)', 'stroke="white" stroke-width="5" paint-order="stroke fill"')
+    ),
+
+    // 7. ADVICE — Rich gold/amber diagonal gradient, embossed (highlight + shadow)
+    advice: S(100,
+      LG('wa-gg', 50, 15, 670, 82,
+        stop('0%','#fffff0') + stop('18%','#ffee44') + stop('48%','#ffaa00')
+        + stop('76%','#cc6600') + stop('100%','#7a3a00')),
+      T(365, 85, 'rgba(50,25,0,0.5)')
+      + T(357, 77, 'rgba(255,255,200,0.28)')
+      + T(360, 80, 'url(#wa-gg)', 'stroke="#bb7700" stroke-width="1.5"')
+    ),
+
+    // 8. LOGBOOK — Hollow teal outline only, no fill, shadow shows through letters
+    logbook: S(100, '',
+      T(365, 85, 'rgba(0,110,110,0.5)')
+      + T(360, 80, 'none', 'stroke="#00cccc" stroke-width="5"')
+      + T(360, 80, 'none', 'stroke="#005566" stroke-width="2"')
+    ),
+
+    // 9. SETTINGS — Classic long diagonal shadow, 15 steps, pale yellow text
+    settings: S(100, '',
+      LS(15, 50, 35, 0)
+      + T(360, 80, '#ffff99', 'stroke="#cccc00" stroke-width="1.5" paint-order="stroke fill"')
+    )
+  };
+})();
+
+function applyWordArtStyle(tabName) {
+  var container = document.getElementById('wordart-container');
+  if (!container) return;
+  container.innerHTML = WORDART_STYLES[tabName] || WORDART_STYLES.home;
+}
+
+// =================================================================
+//  TROWEL — Clippy-style assistant
+// =================================================================
+// General tips (clicked manually / on load)
+const TROWEL_MSGS = [
+  "<strong>Hi! I'm Trowel.</strong><br><br>It looks like you're raising a child! I can help with that.<br><em>(I'm a trowel, so: no. But you've got this. I believe in you. I think.)</em>",
+  "It looks like you're logging things!!<br><br>Did you know babies have been raised successfully since before spreadsheets existed?<br><br>Remarkable. Truly.",
+  "<strong>ALERT:</strong> Your baby has not logged any entries in the last hour.<br><br>This is because your baby cannot use a computer. Everything is fine. I am fine. We're all fine.",
+  "It looks like you might be worried.<br><br>Have you tried being slightly <em>less</em> worried?<br><br>I find digging helps. I'm a trowel. I've been through a lot.",
+  "Did you know? Babies were raised for 200,000 years before tracking apps existed.<br><br>All of those babies were fine.<br><br><em>(I was there. I'm very old. Don't ask me about it.)</em>",
+  "Would you like help writing a letter?<br><br>No?<br><br>That's fair. I'm a garden trowel. I'm not sure why I keep asking.",
+  "You are doing a great job.<br><br>I know this because you're paying attention, and that's most of parenting.<br><br>The rest is snacks and vibes.",
+  "I notice the baby hasn't logged anything by themselves.<br><br>Expected.<br><br>Babies have terrible typing skills at this age. Unacceptable, frankly.",
+  "I've been thinking...<br><br>...actually never mind.<br><br>The baby is fine. That's all I had.",
+  "Are you okay?<br><br>You seem stressed.<br><br>The baby is fine. <em>You</em> are fine. I am <em>probably</em> fine. Everything is fine."
+];
+
+// Tab-specific ambush messages
+const TROWEL_TAB_MSGS = {
+  diaper: [
+    "PEE-YEW!!! hahahaha!!! STINKY!!! I love this part so much!!!",
+    "oh. OH. something has HAPPENED in there. incredible. you've got this. PEW.",
+    "hehehe... poopie. I'm sorry. I can't help it. hehehe.",
+    "DIAPER ALERT!!! this is genuinely my FAVORITE tab on this whole website!!!",
+    "wow. wow wow wow. nature is incredible. go handle that. I'll be right here."
+  ],
+  growth: [
+    "WHOA!!! look at that baby GO!!! SO BIG!!! lol lol lol!!!",
+    "the numbers are GOING UP!!! incredible!!! they just keep GROWING!!! I don't know why this surprises me!!!",
+    "BIG BABY ALERT!!! lol!!! love that for you!!!",
+    "they GREW AGAIN!!! of COURSE they did!!! that's what babies DO!!! sorry I'm just very excited about this!!!",
+    "LOOK AT THOSE MEASUREMENTS!!! incredible numbers!!! big baby!!! lol!!!"
+  ],
+  sleep: [
+    "SHHHHHHH!!!! BABY IS SLEEPING!!!! ...or are they. CHECK AGAIN. just to be safe. CHECK AGAIN.",
+    "zzZZZzz hahaha I personally have not slept in a long time but this isn't about me!!",
+    "they're SLEEPING!!! are they still breathing!! yes!! GREAT!! now you sleep!! GO!! WHY ARE YOU STILL HERE!!",
+    "NAP TIME!!! precious!!! I love sleep!!! I miss sleep!!! I can't sleep!!! anyway you should sleep!!!",
+    "SLEEP LOG!!! this is the most important tab!!! rest is CRUCIAL!!! for you!!! not for me!!! I'm fine!!!"
+  ],
+  feeding: [
+    "ooh ooh ooh FOOD TIME!!! eat eat eat!! nom nom nom sorry I don't know why I keep saying that",
+    "FEEDING!!! the baby requires SUSTENANCE!!! and so do YOU!!! when did you last eat!!! I'm asking!!!",
+    "baby is EATING!!! I don't know why this gets me every time!!! it just DOES!!!",
+    "nom nom nom... I said it again. I cannot stop. nom. I'm so sorry. nom.",
+    "NUTRIENTS!!! the baby needs NUTRIENTS!!! log it!!! track it!!! then eat something yourself!!!"
+  ],
+  pregnancy: [
+    "THERE IS A BABY IN THERE!!! inside you!!! RIGHT NOW!!! hahaha!!! every time!!! wild!!!",
+    "you're growing a WHOLE HUMAN BEING!!! that is INSANE!!! you're doing GREAT!!! hahahaha!!!",
+    "a PERSON!!! is getting BIGGER!!! inside your BODY!!! every SINGLE DAY!!! incredible!!! wild!!!",
+    "the baby is IN THERE!!! cooking away!!! hehehe!!! you are literally AMAZING!!!",
+    "PREGNANCY TRACKER!!! a whole baby!!! in a person!!! getting bigger every day!!! I never get over it!!!"
+  ],
+  logbook: [
+    "LOOK AT ALL THESE ENTRIES!!! look at THEM!!! you've been SO BUSY!!! incredible data!!! incredible!!!",
+    "SO MUCH DATA!!! numbers and times and types and dates!!! the baby has absolutely no idea!!!",
+    "THE LOG BOOK!!! your legacy!!! your testament!!! to loving a tiny human who cannot read yet!!!",
+    "all this tracking!!! all this love!!! I'm getting a little emotional!!! I'm fine!!! I'm totally fine!!!"
+  ],
+  advice: [
+    "ADVICE TIME!!! I have SO much advice!!! none of it is mine but STILL!!!",
+    "you wanna know a secret... the baby is FINE. don't tell anyone. it's a secret. it's not a secret.",
+    "WISDOM from the AGES!!! specifically the 1980s!!! a very good decade for trowels specifically!!!"
+  ]
+};
+
+// Chat responses — dismissive, unhelpful, slightly unwell
+const TROWEL_CHAT_RESPONSES = [
+  "knock it off.",
+  "get a grip.",
+  "please stop.",
+  "I don't want to talk about it.",
+  "that's not my department.",
+  "I'm busy.",
+  "hmm. no.",
+  "ok but why though",
+  "I'm a trowel.",
+  "absolutely not.",
+  "I literally refuse.",
+  "no thank you.",
+  "stop it. stop it right now.",
+  "I don't have time for this.",
+  "you're on your own with that one.",
+  "I'm going through something right now.",
+  "this isn't a good time.",
+  "wow. ok.",
+  "moving on.",
+  "I cannot.",
+  "lol no.",
+  "please. I am begging you.",
+  "...no.",
+  "I wasn't designed for this.",
+  "can we not.",
+  "I need a minute.",
+  "that's between you and your pediatrician.",
+  "I'm fine. I'm fine. stop asking.",
+  "goodbye.", // and it doesn't close, for comedic effect
+  "interesting. no.",
+  "I have nothing to offer you.",
+  "that's a you problem.",
+  "hm. anyway.",
+  "I don't know what to tell you.",
+  "I'm trying to keep it together here.",
+  "I've said what I've said.",
+  "respectfully: no.",
+  "let's not.",
+  "I'm choosing not to respond to that.",
+  "unsubscribe.",
+  "I was not expecting to be talked to today."
+];
+
+let trowelMsgIndex = 0;
+
+function showTrowelBubble(idx, customMsg) {
+  if (customMsg !== undefined) {
+    document.getElementById('trowel-msg-text').innerHTML = customMsg;
+  } else {
+    trowelMsgIndex = ((idx % TROWEL_MSGS.length) + TROWEL_MSGS.length) % TROWEL_MSGS.length;
+    document.getElementById('trowel-msg-text').innerHTML = TROWEL_MSGS[trowelMsgIndex];
+  }
+  document.getElementById('trowel-bubble').style.display = 'block';
+  const char = document.getElementById('trowel-char');
+  char.classList.remove('trowel-wiggling');
+  void char.offsetWidth;
+  char.classList.add('trowel-wiggling');
+  setTimeout(() => char.classList.remove('trowel-wiggling'), 1200);
+}
+
+function closeTrowelBubble() {
+  document.getElementById('trowel-bubble').style.display = 'none';
+}
+
+function trowelClick() {
+  const bubble = document.getElementById('trowel-bubble');
+  if (bubble.style.display === 'none' || bubble.style.display === '') {
+    showTrowelBubble(trowelMsgIndex);
+  } else {
+    trowelMsgIndex = (trowelMsgIndex + 1) % TROWEL_MSGS.length;
+    showTrowelBubble(trowelMsgIndex);
+  }
+}
+
+function trowelNextMsg() {
+  trowelMsgIndex = (trowelMsgIndex + 1) % TROWEL_MSGS.length;
+  showTrowelBubble(trowelMsgIndex);
+}
+
+function trowelSendMsg() {
+  const input = document.getElementById('trowel-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const response = TROWEL_CHAT_RESPONSES[Math.floor(Math.random() * TROWEL_CHAT_RESPONSES.length)];
+  const chatEl = document.getElementById('trowel-chat');
+  const exchangeEl = document.getElementById('trowel-chat-exchange');
+  chatEl.style.display = 'block';
+  exchangeEl.innerHTML =
+    '<div class="trowel-you"><strong>You:</strong> ' + escapeHtml(text) + '</div>' +
+    '<div class="trowel-reply"><strong>Trowel:</strong> ' + response + '</div>';
+  input.value = '';
+  const char = document.getElementById('trowel-char');
+  char.classList.remove('trowel-wiggling');
+  void char.offsetWidth;
+  char.classList.add('trowel-wiggling');
+  setTimeout(() => char.classList.remove('trowel-wiggling'), 1200);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// =================================================================
+//  BOOT
+// =================================================================
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+<!-- TROWEL CLIPPY WIDGET -->
+<div id="trowel-widget">
+  <div id="trowel-bubble">
+    <div id="trowel-bubble-hdr">
+      <span>&#9874; <strong>TROWEL</strong></span>
+      <button id="trowel-close-btn" onclick="closeTrowelBubble()">&#10006; Close</button>
+    </div>
+    <div id="trowel-msg-text"></div>
+    <div id="trowel-chat">
+      <div id="trowel-chat-exchange"></div>
+    </div>
+    <div id="trowel-input-row">
+      <input type="text" id="trowel-input" placeholder="say something..." maxlength="120"
+             onkeydown="if(event.key==='Enter')trowelSendMsg()">
+      <button id="trowel-send-btn" onclick="trowelSendMsg()">&#8594;</button>
+    </div>
+    <div style="text-align:right;margin-top:5px">
+      <button id="trowel-next-btn" onclick="trowelNextMsg()">Next tip &#187;</button>
+    </div>
+  </div>
+  <div id="trowel-char" onclick="trowelClick()" title="Click Trowel for wisdom!">
+    <svg viewBox="0 0 65 122" width="65" height="122" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grip (D-bar handle top) -->
+      <rect x="18" y="3" width="29" height="14" rx="7" fill="#8B4513" stroke="#1a0a00" stroke-width="2"/>
+      <rect x="20" y="5" width="25" height="10" rx="5" fill="#a0521f"/>
+      <!-- Handle shaft -->
+      <rect x="26" y="15" width="13" height="40" rx="3" fill="#8B4513" stroke="#1a0a00" stroke-width="1.5"/>
+      <line x1="30" y1="17" x2="30" y2="53" stroke="#6b3510" stroke-width="0.8"/>
+      <line x1="34" y1="17" x2="34" y2="53" stroke="#6b3510" stroke-width="0.8"/>
+      <!-- Metal ferrule -->
+      <rect x="23" y="52" width="19" height="10" rx="2" fill="#b0b0b0" stroke="#333" stroke-width="1.5"/>
+      <line x1="23" y1="57" x2="42" y2="57" stroke="#999" stroke-width="1"/>
+      <!-- Blade -->
+      <path d="M23,61 L17,73 Q14,93 18,107 Q23,118 32.5,120 Q42,118 47,107 Q51,93 48,73 L42,61 Z"
+            fill="#c8c8cc" stroke="#222" stroke-width="2"/>
+      <!-- Blade center ridge -->
+      <line x1="32.5" y1="63" x2="32.5" y2="118" stroke="#dddde8" stroke-width="1.5" opacity="0.7"/>
+      <!-- Blade left highlight -->
+      <path d="M22,67 L18,83 Q17,97 20,107" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Eyes (white sclera) -->
+      <circle cx="26" cy="81" r="4.5" fill="white" stroke="#222" stroke-width="1.5"/>
+      <circle cx="39" cy="81" r="4.5" fill="white" stroke="#222" stroke-width="1.5"/>
+      <!-- Irises -->
+      <circle cx="27" cy="82" r="3" fill="#1a44cc"/>
+      <circle cx="40" cy="82" r="3" fill="#1a44cc"/>
+      <!-- Pupils -->
+      <circle cx="28" cy="82.5" r="1.5" fill="#000"/>
+      <circle cx="41" cy="82.5" r="1.5" fill="#000"/>
+      <!-- Eye shine -->
+      <circle cx="26.5" cy="80" r="1" fill="white"/>
+      <circle cx="39.5" cy="80" r="1" fill="white"/>
+      <!-- Smile -->
+      <path d="M24,93 Q32.5,101 41,93" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Blush -->
+      <ellipse cx="21" cy="92" rx="4" ry="2.5" fill="rgba(255,120,120,0.4)" transform="rotate(-15 21 92)"/>
+      <ellipse cx="44" cy="92" rx="4" ry="2.5" fill="rgba(255,120,120,0.4)" transform="rotate(15 44 92)"/>
+    </svg>
+  </div>
+</div>
+
+</body>
+</html>
