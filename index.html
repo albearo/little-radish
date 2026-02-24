@@ -16,7 +16,7 @@ body {
   background-color: #ccffcc;
   background-image: radial-gradient(circle, #aaddaa 1px, transparent 1px);
   background-size: 18px 18px;
-  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-family: "Comic Sans MS", "Comic Sans", "Arial Rounded MT Bold", sans-serif;
   color: #000080;
   margin: 0;
   padding: 0;
@@ -92,7 +92,7 @@ body {
   display: inline-block;
   background: linear-gradient(to bottom, #5588ee, #1144aa);
   color: white;
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
   font-weight: bold;
   font-size: 0.85em;
   padding: 7px 12px;
@@ -177,7 +177,7 @@ hr.fancy { border: none; border-top: 3px double #000080; margin: 12px 0; }
 .form-row label { font-weight: bold; font-size: 0.88em; min-width: 110px; }
 input[type="text"], input[type="number"], input[type="time"],
 input[type="date"], select, textarea {
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
   border: 2px inset #888;
   background: white;
   padding: 3px 6px;
@@ -187,7 +187,7 @@ textarea { resize: vertical; width: 100%; }
 .btn-submit {
   background: linear-gradient(to bottom, #44bb00, #227700);
   color: white;
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
   font-weight: bold;
   font-size: 0.95em;
   padding: 7px 18px;
@@ -201,7 +201,7 @@ textarea { resize: vertical; width: 100%; }
 .btn-secondary {
   background: linear-gradient(to bottom, #6699cc, #334477);
   color: white;
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
   font-size: 0.88em;
   padding: 5px 12px;
   border: 2px outset #8899cc;
@@ -419,7 +419,7 @@ table.data-table tr:nth-child(even) { background:#eeeeff; }
   border: 3px ridge #000080;
   padding: 10px 12px;
   width: 250px;
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
   font-size: 0.85em;
   line-height: 1.5;
   color: #000055;
@@ -447,7 +447,7 @@ table.data-table tr:nth-child(even) { background:#eeeeff; }
   background: linear-gradient(to bottom, #cc0000, #880000);
   color: white; border: 1px outset #ff4444;
   font-size: 0.72em; padding: 2px 7px; cursor: pointer;
-  font-family: "Comic Sans MS", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", sans-serif;
 }
 #trowel-next-btn {
   background: linear-gradient(to bottom, #5588ee, #1144aa);
@@ -706,6 +706,16 @@ table.data-table tr:nth-child(even) { background:#eeeeff; }
         <div class="quick-log-btn" onclick="switchTab('sleep')"><span class="ql-icon">&#128564;</span>Log Sleep</div>
         <div class="quick-log-btn" onclick="switchTab('diaper')"><span class="ql-icon">&#128118;</span>Log Diaper</div>
         <div class="quick-log-btn" onclick="switchTab('growth')"><span class="ql-icon">&#128200;</span>Log Growth</div>
+      </div>
+
+      <hr class="fancy">
+
+      <div class="sidebar-box" id="home-wisdom-box">
+        <h3>&#128218; 80s/90s WISDOM</h3>
+        <p id="home-wisdom-text" style="font-style:italic;margin:5px 0;"></p>
+        <p id="home-wisdom-src" style="font-size:0.78em;color:#888;margin:5px 0;"></p>
+        <hr style="border-top:1px solid #ccc;margin:6px 0">
+        <button class="btn-secondary" onclick="rotateHomeWisdom()" style="font-size:0.78em;padding:3px 8px;width:100%">&#128260; Another one</button>
       </div>
 
       <hr class="fancy">
@@ -1379,8 +1389,13 @@ function rotateSidebarWisdom() {
   const w = SIDEBAR_WISDOM[wisdomIndex % SIDEBAR_WISDOM.length];
   document.getElementById('sidebar-wisdom-text').textContent = w.text;
   document.getElementById('sidebar-wisdom-src').textContent = w.src;
+  const ht = document.getElementById('home-wisdom-text');
+  const hs = document.getElementById('home-wisdom-src');
+  if (ht) ht.textContent = w.text;
+  if (hs) hs.textContent = w.src;
   wisdomIndex++;
 }
+function rotateHomeWisdom() { rotateSidebarWisdom(); }
 
 // =================================================================
 //  REFRESH UI
